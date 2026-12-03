@@ -21,28 +21,35 @@ function CustomCursor() {
   useEffect(() => {
     const cursor = document.getElementById("custom-cursor")
     if (!cursor) return
+    const playSection = document.getElementById("play")
+    let x = -100
+    let y = -100
+    const updateColor = () => {
+      if (!playSection) return
+      const rect = playSection.getBoundingClientRect()
+      const inPlay = y >= rect.top && y <= rect.bottom && x >= rect.left && x <= rect.right
+      cursor.style.background = inPlay ? "#FFFFFF" : "#034CDA"
+    }
     const move = (e: MouseEvent) => {
-      cursor.style.left = e.clientX + "px"
-      cursor.style.top = e.clientY + "px"
-      const playSection = document.getElementById("play")
-      if (playSection) {
-        const rect = playSection.getBoundingClientRect()
-        if (e.clientY >= rect.top && e.clientY <= rect.bottom && e.clientX >= rect.left && e.clientX <= rect.right) {
-          cursor.style.background = "#FFFFFF"
-        } else {
-          cursor.style.background = "#034CDA"
-        }
-      }
+      x = e.clientX
+      y = e.clientY
+      cursor.style.left = x + "px"
+      cursor.style.top = y + "px"
+      cursor.style.opacity = "1"
+      updateColor()
     }
     window.addEventListener("mousemove", move)
-    return () => window.removeEventListener("mousemove", move)
+    window.addEventListener("scroll", updateColor, { passive: true })
+    return () => {
+      window.removeEventListener("mousemove", move)
+      window.removeEventListener("scroll", updateColor)
+    }
   }, [])
   return null
 }
 
 function RevealOnScroll() {
   useEffect(() => {
-    window.scrollTo(0, 0)
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -57,7 +64,7 @@ function RevealOnScroll() {
   return null
 }
 
-function scrollTo(id: string) {
+function scrollToSection(id: string) {
   if (id === "top") {
     window.scrollTo({ top: 0, behavior: "smooth" })
   } else {
@@ -68,7 +75,7 @@ function scrollTo(id: string) {
 const SF = "-apple-system, 'SF Pro Display', Inter, sans-serif"
 
 const MarqueeStrip = () => (
-  <div style={{ overflow: "hidden", backgroundColor: "#034CDA", height: "44px", display: "flex", alignItems: "center" }}>
+  <div aria-hidden="true" style={{ overflow: "hidden", backgroundColor: "#034CDA", height: "44px", display: "flex", alignItems: "center" }}>
     <div className="marquee-track">
       {[...Array(8)].map((_, i) => (
         <div key={i} className="marquee-item">
@@ -86,7 +93,7 @@ export default function Home() {
   const projects = [
     { num: "1.", title: "NeoSOFT Technologies", tags: "identity/ rebrand/ interface", href: "https://www.behance.net/gallery/250008129/NeoSOFT-Technology-Rebrand?platform=direct" },
     { num: "2.", title: "Ella Stein/ AI+", tags: "art direction/ packaging/ UI", href: "https://www.behance.net/gallery/254791293/AI-Branding" },
-    { num: "3.", title: "IKEA Graphic Communciation", tags: "graphic/ editorial", href: "https://www.behance.net/gallery/250085833/IKEA" },
+    { num: "3.", title: "IKEA Graphic Communication", tags: "graphic/ editorial", href: "https://www.behance.net/gallery/250085833/IKEA" },
     { num: "4.", title: "Lenskart", tags: "identity/ motion graphic", href: "https://www.behance.net/gallery/250008239/Lenskart-Vincent-Chase?platform=direct" },
     { num: "5.", title: "Production Design Journal", tags: "art direction/ film production design", href: "https://www.behance.net/gallery/250085367/Art-Direction-Films?platform=direct" },
     { num: "6.", title: "Source Bound", tags: "game design", href: "https://www.behance.net/gallery/250009095/SourceBound-Game-Design?platform=direct" },
@@ -116,7 +123,12 @@ export default function Home() {
 
       <style>{`
         /* ─── CURSOR ─── */
-        * { cursor: none !important; }
+        @media (hover: hover) and (pointer: fine) {
+          * { cursor: none !important; }
+        }
+        @media not ((hover: hover) and (pointer: fine)) {
+          #custom-cursor { display: none !important; }
+        }
         #custom-cursor {
           position: fixed;
           width: 10px;
@@ -128,7 +140,8 @@ export default function Home() {
           top: 0;
           left: 0;
           transform: translate(-50%, -50%);
-          transition: background 0.2s ease;
+          opacity: 0;
+          transition: background 0.2s ease, opacity 0.2s ease;
         }
 
         /* ─── BASE ─── */
@@ -207,6 +220,14 @@ export default function Home() {
           gap: 8px;
           padding-right: 40px;
           white-space: nowrap;
+        }
+
+        /* ─── REDUCED MOTION ─── */
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior: auto; }
+          .marquee-track { animation: none; }
+          .anim-nav, .anim-illustration, .anim-hero { animation: none; opacity: 1; }
+          .reveal { opacity: 1; transform: none; transition: none; }
         }
 
         /* ─── MOBILE ─── */
@@ -301,16 +322,16 @@ export default function Home() {
           style={{ position: "absolute", right: "0px", top: "-20px", width: "85%", zIndex: 0, pointerEvents: "none" }} />
 
         <nav id="main-nav" className="anim-nav" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 40px" }}>
-          <button onClick={() => scrollTo("top")} className="nav-btn"
+          <button onClick={() => scrollToSection("top")} className="nav-btn"
             style={{ background: "none", border: "none", cursor: "none", display: "flex", alignItems: "center", fontSize: "18px", padding: 0, fontFamily: SF, position: "relative" }}>
             <span style={{ fontWeight: 500, letterSpacing: "-0.04em", color: "#1a1a1a" }}>mansi shinde</span>
             <span style={{ fontWeight: 400, color: "#1a1a1a" }}>&nbsp;| portfolio</span>
           </button>
           <div className="nav-links-wrap" style={{ display: "flex", gap: "60px" }}>
-            <button onClick={() => scrollTo("about")} className="nav-btn nav-about" style={btnStyle("#FFFFFF")}>about</button>
-            <button onClick={() => scrollTo("work")} className="nav-btn nav-work" style={btnStyle("#FFFFFF")}>work</button>
-            <button onClick={() => scrollTo("play")} className="nav-btn" style={btnStyle("#000000")}>play</button>
-            <button onClick={() => scrollTo("contact")} className="nav-btn" style={btnStyle("#000000")}>contact</button>
+            <button onClick={() => scrollToSection("about")} className="nav-btn nav-about" style={btnStyle("#FFFFFF")}>about</button>
+            <button onClick={() => scrollToSection("work")} className="nav-btn nav-work" style={btnStyle("#FFFFFF")}>work</button>
+            <button onClick={() => scrollToSection("play")} className="nav-btn" style={btnStyle("#000000")}>play</button>
+            <button onClick={() => scrollToSection("contact")} className="nav-btn" style={btnStyle("#000000")}>contact</button>
           </div>
         </nav>
 
@@ -383,16 +404,16 @@ export default function Home() {
 
         <section id="contact" className="reveal contact-section" style={{ position: "relative", zIndex: 2, padding: "40px 50px 120px" }}>
           <a href="tel:+393927603015" style={{ display: "block", textDecoration: "none", color: "#1a1a1a" }}>
-            <h2 style={{ fontSize: "110px", fontWeight: 400, lineHeight: "100px", letterSpacing: "-0.04em", marginBottom: "0" }}>
+            <h2 style={{ fontSize: "clamp(48px, 7.5vw, 110px)", fontWeight: 400, lineHeight: 0.91, letterSpacing: "-0.04em", marginBottom: "0" }}>
               +39 39276 03015
             </h2>
           </a>
           <a href="mailto:mansis86@ymail.com" style={{ display: "block", textDecoration: "none", color: "#1a1a1a" }}>
-            <h2 style={{ fontSize: "110px", fontWeight: 400, lineHeight: "100px", letterSpacing: "-0.04em", marginBottom: "150px" }}>
+            <h2 style={{ fontSize: "clamp(48px, 7.5vw, 110px)", fontWeight: 400, lineHeight: 0.91, letterSpacing: "-0.04em", marginBottom: "150px" }}>
               mansis86@ymail.com
             </h2>
           </a>
-          <div className="contact-links" style={{ display: "flex", alignItems: "center", gap: "505px" }}>
+          <div className="contact-links" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "40px", width: "100%", maxWidth: "1370px" }}>
             {links.map((link) => (
               <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer"
                 className="hover-underline"
