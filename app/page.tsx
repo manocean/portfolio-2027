@@ -1,5 +1,5 @@
 "use client"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 
 function ScrollNav() {
   useEffect(() => {
@@ -89,15 +89,44 @@ const MarqueeStrip = () => (
   </div>
 )
 
+const ViewToggle = ({ view, setView }: { view: "list" | "grid"; setView: (v: "list" | "grid") => void }) => {
+  const isList = view === "list"
+  return (
+    <div className="view-toggle" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+      <button type="button" aria-label="list view" aria-pressed={isList} onClick={() => setView("list")}
+        className="view-toggle-btn"
+        style={{ width: "32px", height: "32px", padding: 0, border: "none", borderRadius: "1.846px", background: isList ? "#034CDA" : "#DCDCDC", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M12.0003 22.6663H25.3337M12.0003 15.9997H25.3337M12.0003 9.33301H25.3337M6.66966 22.6663V22.669H6.66699V22.6663H6.66966ZM6.66966 15.9997V16.0023H6.66699V15.9997H6.66966ZM6.66966 9.33301V9.33567H6.66699V9.33301H6.66966Z"
+            stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <button type="button" aria-label="grid view" aria-pressed={!isList} onClick={() => setView("grid")}
+        className="view-toggle-btn"
+        style={{ width: "32px", height: "32px", padding: 0, border: "none", background: "none", display: "grid", gridTemplateColumns: "14.769px 14.769px", gridTemplateRows: "14.769px 14.769px", gap: "2.46px", alignContent: "center", justifyContent: "start" }}>
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} style={{ borderRadius: "1.846px", background: isList ? "#DCDCDC" : "#034CDA" }} />
+        ))}
+      </button>
+    </div>
+  )
+}
+
 export default function Home() {
+  const [workView, setWorkView] = useState<"list" | "grid">("list")
+
   const projects = [
-    { num: "1.", title: "NeoSOFT Technologies", tags: "identity/ rebrand/ interface", href: "https://www.behance.net/gallery/250008129/NeoSOFT-Technology-Rebrand?platform=direct" },
-    { num: "2.", title: "Ella Stein/ AI+", tags: "art direction/ packaging/ UI", href: "https://www.behance.net/gallery/254791293/AI-Branding" },
-    { num: "3.", title: "IKEA Graphic Communication", tags: "graphic/ editorial", href: "https://www.behance.net/gallery/250085833/IKEA" },
-    { num: "4.", title: "Lenskart", tags: "identity/ motion graphic", href: "https://www.behance.net/gallery/250008239/Lenskart-Vincent-Chase?platform=direct" },
-    { num: "5.", title: "Production Design Journal", tags: "art direction/ film production design", href: "https://www.behance.net/gallery/250085367/Art-Direction-Films?platform=direct" },
-    { num: "6.", title: "Source Bound", tags: "game design", href: "https://www.behance.net/gallery/250009095/SourceBound-Game-Design?platform=direct" },
+    { num: "1.", title: "NeoSOFT Technologies", tags: "identity/ rebrand/ interface", img: "/work/neosoft.png", href: "https://www.behance.net/gallery/250008129/NeoSOFT-Technology-Rebrand?platform=direct" },
+    { num: "2.", title: "Ella Stein/ AI+", tags: "art direction/ packaging/ UI", img: "/work/ella-stein.png", href: "https://www.behance.net/gallery/254791293/AI-Branding" },
+    { num: "3.", title: "IKEA Graphic Communication", tags: "graphic/ editorial", img: "/work/ikea.png", href: "https://www.behance.net/gallery/250085833/IKEA" },
+    { num: "4.", title: "Lenskart", tags: "identity/ motion graphic", img: "/work/lenskart.png", href: "https://www.behance.net/gallery/250008239/Lenskart-Vincent-Chase?platform=direct" },
+    { num: "5.", title: "Production Design Journal", tags: "art direction/ film production design", img: "/work/production-design.png", href: "https://www.behance.net/gallery/250085367/Art-Direction-Films?platform=direct" },
+    { num: "6.", title: "Source Bound", tags: "game design", img: "/work/source-bound.png", href: "https://www.behance.net/gallery/250009095/SourceBound-Game-Design?platform=direct" },
   ]
+
+  // grid follows the Figma order: 1 NeoSOFT, 2 Ella Stein, 3 Lenskart, 4 Source Bound, 5 Production Design, 6 IKEA
+  const gridOrder = ["NeoSOFT Technologies", "Ella Stein/ AI+", "Lenskart", "Source Bound", "Production Design Journal", "IKEA Graphic Communication"]
+  const gridProjects = gridOrder.map((t, i) => ({ ...projects.find((p) => p.title === t)!, num: `${i + 1}.` }))
 
   const links = [
     { label: "instagram", href: "https://instagram.com/tarasitaraa_" },
@@ -204,6 +233,23 @@ export default function Home() {
         .work-item:hover { opacity: 0.5; }
         .work-item:active { opacity: 0.3; }
 
+        /* ─── WORK GRID ─── */
+        .view-toggle-btn { transition: opacity 0.2s ease; }
+        .view-toggle-btn:hover { opacity: 0.7; }
+        .work-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          column-gap: 18px;
+          row-gap: 50px;
+          animation: fadeIn 0.4s ease;
+        }
+        .work-card { display: block; text-decoration: none; color: #000000; }
+        .work-card-img-wrap { overflow: hidden; border-radius: 12px; aspect-ratio: 870 / 513; }
+        .work-card-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+        .work-card:hover .work-card-img { transform: scale(1.02); }
+        .work-card-text { transition: opacity 0.2s ease; }
+        .work-card:hover .work-card-text { opacity: 0.5; }
+
         /* ─── MARQUEE ─── */
         @keyframes marquee {
           from { transform: translateX(0); }
@@ -279,6 +325,13 @@ export default function Home() {
           .work-title-row { gap: 8px !important; }
           .work-section > a { padding: 20px 0 !important; }
           .work-tags { font-size: 12px !important; padding-right: 0 !important; text-align: left !important; margin-top: 0px !important; }
+          .work-header h2 { margin-bottom: 0 !important; }
+          .work-header { margin-bottom: 30px !important; }
+          .view-toggle { gap: 8px !important; }
+          .work-grid { grid-template-columns: 1fr !important; row-gap: 32px !important; }
+          .work-card-title { font-size: 22px !important; line-height: 26px !important; }
+          .work-card-tags { font-size: 14px !important; }
+          .work-card-row { gap: 8px !important; margin-top: 12px !important; }
 
           .play-section { padding: 50px 16px 6px !important; }
           .play-box { padding: 24px !important; min-height: auto !important; padding-bottom: 10px !important; }
@@ -361,10 +414,31 @@ export default function Home() {
         <MarqueeStrip />
 
         <section id="work" className="reveal work-section" style={{ position: "relative", zIndex: 2, padding: "80px 40px 120px 40px" }}>
-          <h2 style={{ fontSize: "110px", fontWeight: 400, lineHeight: "100px", letterSpacing: "-0.04em", textAlign: "right", paddingRight: "80px", marginBottom: "50px" }}>
-            work
-          </h2>
-          {projects.map((item) => (
+          <div className="work-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "50px" }}>
+            <ViewToggle view={workView} setView={setWorkView} />
+            <h2 style={{ fontSize: "110px", fontWeight: 400, lineHeight: "100px", letterSpacing: "-0.04em", textAlign: "right", paddingRight: "80px", marginBottom: 0 }}>
+              work
+            </h2>
+          </div>
+          {workView === "grid" && (
+            <div className="work-grid">
+              {gridProjects.map((item) => (
+                <a key={item.title} href={item.href} target="_blank" rel="noopener noreferrer" className="work-card">
+                  <div className="work-card-img-wrap">
+                    <img src={item.img} alt={item.title} className="work-card-img" />
+                  </div>
+                  <div className="work-card-text work-card-row" style={{ display: "flex", alignItems: "baseline", gap: "14px", marginTop: "22px" }}>
+                    <span className="work-card-title" style={{ fontSize: "38px", fontWeight: 400, letterSpacing: "-0.04em", lineHeight: "36px" }}>{item.num}</span>
+                    <div>
+                      <span className="work-card-title" style={{ display: "block", fontSize: "38px", fontWeight: 400, letterSpacing: "-0.04em", lineHeight: "36px" }}>{item.title}</span>
+                      <p className="work-card-tags" style={{ fontSize: "26px", fontWeight: 400, letterSpacing: "-0.01em", lineHeight: "normal", textTransform: "lowercase", marginTop: "6px" }}>{item.tags}</p>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
+          {workView === "list" && projects.map((item) => (
             <a key={item.num} href={item.href} target="_blank" rel="noopener noreferrer"
               className="work-item"
               style={{ display: "block", borderBottom: "1px solid #1a1a1a", padding: "20px 0px", textDecoration: "none", color: "#1a1a1a" }}>
