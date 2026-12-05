@@ -100,6 +100,18 @@ export default function Home() {
       </nav>
 
       <div className="lp-inner">
+        <section className="lp-hero">
+          <img src="/landing/sky.jpg" alt="" className="lp-hero-sky" />
+          <img src="/landing/balloon-dog.png" alt="" className="lp-hero-dog" />
+          <h1 className="lp-hero-title">designed<br />to tell a story</h1>
+          <div id="about" className="lp-about-text">
+            <p>creativity to me is vital, so is my growing fascination towards creative minds. I wish to expand my learning experiences through ways which serve art in all its forms.</p>
+            <p>i&rsquo;m a visual designer with expertise in brand identity, visual communication and storytelling</p>
+            <p className="wide">four plus years of professional experience spanning from Art Direction for productions on platforms like Amazon Prime, Netflix, Zee Studios to Branding, Packaging and Communications across corporate environments, global brands like IKEA and Maersk, and emerging businesses.</p>
+            <p className="wide">with a foundation in Design from NIFT and a focus on Visual Communication Design at Politecnico di Milano.</p>
+          </div>
+        </section>
+
         <section id="work" className="lp-work">
           <h2 className="lp-h">work</h2>
           <div className="lp-grid">
@@ -115,16 +127,6 @@ export default function Home() {
                 </div>
               </a>
             ))}
-          </div>
-        </section>
-
-        <section id="about" className="lp-about reveal">
-          <h2 className="lp-h">about</h2>
-          <div className="lp-about-text">
-            <p>creativity to me is vital, so is my growing fascination towards creative minds. I wish to expand my learning experiences through ways which serve art in all its forms.</p>
-            <p>i&rsquo;m a visual designer with expertise in brand identity, visual communication and storytelling</p>
-            <p className="wide">four plus years of professional experience spanning from Art Direction for productions on platforms like Amazon Prime, Netflix, Zee Studios to Branding, Packaging and Communications across corporate environments, global brands like IKEA and Maersk, and emerging businesses.</p>
-            <p className="wide">with a foundation in Design from NIFT and a focus on Visual Communication Design at Politecnico di Milano.</p>
           </div>
         </section>
 
