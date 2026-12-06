@@ -1,5 +1,5 @@
 "use client"
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import "./landing.css"
 
 const INSTAGRAM = "https://www.instagram.com/tarasitaraa_/"
@@ -74,26 +74,39 @@ function RevealOnScroll() {
   return null
 }
 
+function useScrolled(ref: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const onScroll = () => ref.current?.classList.toggle("scrolled", window.scrollY > 10)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [ref])
+}
+
 function scrollToSection(id: string) {
   if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" })
   else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
 }
 
 export default function Home() {
+  const navRef = useRef<HTMLElement>(null)
+  useScrolled(navRef)
+
   return (
     <main className="lp">
       <div id="custom-cursor" />
       <CustomCursor />
       <RevealOnScroll />
 
-      <nav className="lp-nav">
+      <nav ref={navRef} className="lp-nav">
         <div className="lp-nav-inner">
           <button type="button" onClick={() => scrollToSection("top")}>
             <span className="lp-nav-name">mansi shinde</span> | portfolio
           </button>
           <div className="lp-nav-links">
-            {["work", "about", "play", "contact"].map((id) => (
-              <button key={id} type="button" onClick={() => scrollToSection(id)}>{id}</button>
+            {["about", "work", "play", "contact"].map((id) => (
+              <button key={id} type="button" onClick={() => scrollToSection(id)}
+                className={id === "about" || id === "work" ? "on-dog" : undefined}>{id}</button>
             ))}
           </div>
         </div>
@@ -101,12 +114,10 @@ export default function Home() {
 
       <div className="lp-inner">
         <section className="lp-hero">
-          <img src="/landing/sky.jpg" alt="" className="lp-hero-sky" />
           <img src="/landing/balloon-dog.png" alt="" className="lp-hero-dog" />
           <h1 className="lp-hero-title">designed<br />to tell a story</h1>
           <div id="about" className="lp-about-text">
-            <p>creativity to me is vital, so is my growing fascination towards creative minds. I wish to expand my learning experiences through ways which serve art in all its forms.</p>
-            <p>i&rsquo;m a visual designer with expertise in brand identity, visual communication and storytelling</p>
+            <p>creativity to me is vital, so is my growing fascination towards creative minds. I wish to expand my learning experiences through ways which serve art in all its forms. i&rsquo;m a visual designer with expertise in brand identity, visual communication and storytelling</p>
             <p className="wide">four plus years of professional experience spanning from Art Direction for productions on platforms like Amazon Prime, Netflix, Zee Studios to Branding, Packaging and Communications across corporate environments, global brands like IKEA and Maersk, and emerging businesses.</p>
             <p className="wide">with a foundation in Design from NIFT and a focus on Visual Communication Design at Politecnico di Milano.</p>
           </div>
@@ -151,7 +162,7 @@ export default function Home() {
               ))}
             </div>
             <div className="lp-play-bottom">
-              <p className="lp-play-display">take a break, check it out</p>
+              <p className="lp-play-display">take a break,<br />check it out</p>
               <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-ig">
                 <img src="/landing/instagram.svg" alt="" />
                 <span>tarasitaraa_</span>
