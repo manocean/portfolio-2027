@@ -81,14 +81,71 @@ function CustomCursor() {
   return null
 }
 
-function RevealOnScroll() {
+// Load / scroll-in animation (after studiotyrsa.com):
+//   data-reveal="lines"  text rises half a line and fades in, line after line
+//   data-reveal="up"     the whole block does the same
+//   data-reveal="media"  image rises from below while growing to full size
+//   data-delay="0.3"     extra delay in seconds
+function wrapWords(el: HTMLElement) {
+  const walk = (node: Node) => {
+    for (const child of Array.from(node.childNodes)) {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment()
+        for (const part of (child.textContent ?? "").split(/(\s+)/)) {
+          if (!part) continue
+          if (/^\s+$/.test(part)) frag.append(part)
+          else {
+            const w = document.createElement("span")
+            w.className = "rv-w"
+            w.textContent = part
+            frag.append(w)
+          }
+        }
+        child.replaceWith(frag)
+      } else if (child.nodeType === Node.ELEMENT_NODE && child.nodeName !== "BR") walk(child)
+    }
+  }
+  walk(el)
+}
+
+// number each word by the line it sits on, so lines come in one after another
+function numberLines(el: HTMLElement) {
+  let line = -1
+  let last = -Infinity
+  el.querySelectorAll<HTMLElement>(".rv-w").forEach((w) => {
+    const top = w.getBoundingClientRect().top
+    if (top > last + 4) { line++; last = top }
+    w.style.setProperty("--i", String(line))
+  })
+}
+
+function Reveal() {
   useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"))
+    const lines = els.filter((el) => el.dataset.reveal === "lines")
+    els.forEach((el) => {
+      if (el.dataset.delay) el.style.setProperty("--d", el.dataset.delay + "s")
+      if (el.dataset.reveal === "lines" && !el.querySelector(".rv-w")) wrapWords(el)
+    })
+    lines.forEach(numberLines)
+    els.forEach((el) => el.classList.add("rv-ready"))
+
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
-      { threshold: 0.1 }
+      (entries) => entries.forEach((e) => {
+        // also reveal anything already scrolled past (e.g. reloading halfway down)
+        if (e.isIntersecting || e.boundingClientRect.top < 0) {
+          e.target.classList.add("rv-in")
+          observer.unobserve(e.target)
+        }
+      }),
+      { rootMargin: "0px 0px -3% 0px" }
     )
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    els.forEach((el) => observer.observe(el))
+
+    let t: ReturnType<typeof setTimeout>
+    const onResize = () => { clearTimeout(t); t = setTimeout(() => lines.forEach(numberLines), 200) }
+    window.addEventListener("resize", onResize)
+    return () => { observer.disconnect(); window.removeEventListener("resize", onResize) }
   }, [])
   return null
 }
@@ -152,14 +209,14 @@ export default function Home() {
     <main className="lp">
       <div id="custom-cursor" />
       <CustomCursor />
-      <RevealOnScroll />
+      <Reveal />
 
       <nav className="lp-nav">
         <div className="lp-nav-inner">
           <button type="button" onClick={() => scrollToSection("top")}>
-            <span className="lp-nav-name">mansi shinde</span> | portfolio
+            <span data-reveal="up" style={{ display: "inline-block" }}><span className="lp-nav-name">mansi shinde</span> | portfolio</span>
           </button>
-          <div className="lp-nav-links">
+          <div className="lp-nav-links" data-reveal="up" data-delay="0.1">
             {["work", "about", "play", "contact"].map((id) => (
               <button key={id} type="button" onClick={() => scrollToSection(id)}>{id}</button>
             ))}
@@ -174,14 +231,14 @@ export default function Home() {
         </div>
 
         <section id="work" className="lp-work">
-          <div className="lp-stage" aria-hidden="true">
+          <div className="lp-stage" aria-hidden="true" data-reveal="media" data-delay="0.15">
             {projects.map((p, n) => <Layer key={p.title} shot={p.shot} on={n === active} />)}
           </div>
           <div className="lp-work-panel" data-light>
-            <h2 className="lp-h lp-work-h">work</h2>
+            <h2 className="lp-h lp-work-h" data-reveal="lines">work</h2>
             <ol className="lp-list">
               {projects.map((p, n) => (
-                <li key={p.title}>
+                <li key={p.title} data-reveal="up" data-delay={String(0.1 + n * 0.07)}>
                   <a href={p.href} target="_blank" rel="noopener noreferrer"
                     className={`lp-row${n === active ? " on" : ""}`}
                     onMouseEnter={() => setActive(n)} onFocus={() => setActive(n)}>
@@ -197,34 +254,34 @@ export default function Home() {
         </section>
 
         <section id="about" className="lp-about" data-light>
-          <h1 className="lp-h lp-about-title">designed<br />to tell a story</h1>
-          <div className="lp-about-main">
+          <h1 className="lp-h lp-about-title" data-reveal="lines">designed<br />to tell a story</h1>
+          <div className="lp-about-main" data-reveal="lines" data-delay="0.15">
             <p>i&rsquo;m a visual designer with expertise in brand identity, visual communication and storytelling. four plus years of professional experience spanning from Art Direction for productions on platforms like Amazon Prime, Netflix, Zee Studios to Branding, Packaging and Communications across corporate environments, global brands like IKEA and Maersk, and emerging businesses.</p>
             <p>with a foundation in Design from NIFT and a focus on Visual Communication Design at Politecnico di Milano.</p>
           </div>
-          <p className="lp-about-side">creativity to me is vital, so is my growing fascination towards creative minds. I wish to expand my learning experiences through ways which serve art in all its forms.</p>
+          <p className="lp-about-side" data-reveal="lines" data-delay="0.3">creativity to me is vital, so is my growing fascination towards creative minds. I wish to expand my learning experiences through ways which serve art in all its forms.</p>
         </section>
 
         <section id="play" className="lp-play">
-          <h2 className="lp-h lp-play-h">play</h2>
+          <h2 className="lp-h lp-play-h" data-reveal="lines">play</h2>
           <div className="lp-cards">
-            <div className="reveal lp-slot-a"><PlayCard shots={playA} label="tarasitaraa_ on instagram" /></div>
-            <div className="reveal lp-slot-b">
+            <div className="lp-slot-a" data-reveal="media"><PlayCard shots={playA} label="tarasitaraa_ on instagram" /></div>
+            <div className="lp-slot-b" data-reveal="media" data-delay="0.1">
               <div className="lp-card lp-card-blue" data-light>
-                <p className="lp-card-kicker">Art Directory</p>
-                <p className="lp-card-big">here&rsquo;s my digital footprint where my storytelling and conceptual side comes through more freely</p>
+                <p className="lp-card-kicker" data-reveal="lines" data-delay="0.4">Art Directory</p>
+                <p className="lp-card-big" data-reveal="lines" data-delay="0.45">here&rsquo;s my digital footprint where my storytelling and conceptual side comes through more freely</p>
               </div>
             </div>
-            <div className="reveal lp-slot-c">
+            <div className="lp-slot-c" data-reveal="media">
               <div className="lp-card lp-card-blue" data-light>
-                <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-card-big lp-card-cta">take a break,<br />check it out.</a>
-                <div className="lp-card-body">
+                <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-card-big lp-card-cta" data-reveal="lines" data-delay="0.4">take a break,<br />check it out.</a>
+                <div className="lp-card-body" data-reveal="lines" data-delay="0.5">
                   <p>blending visual storytelling, playful aesthetics, humour and introspection, tarasitara captures a colourful, candid perspective on life and individuality.</p>
                   <p>not simply documenting life, but turning a way of seeing life into its own creative language.</p>
                 </div>
               </div>
             </div>
-            <div className="reveal lp-slot-d"><PlayCard shots={playB} label="more from tarasitaraa_ on instagram" /></div>
+            <div className="lp-slot-d" data-reveal="media" data-delay="0.1"><PlayCard shots={playB} label="more from tarasitaraa_ on instagram" /></div>
           </div>
         </section>
       </div>
@@ -241,11 +298,11 @@ export default function Home() {
 
       <footer id="contact" className="lp-contact" data-light>
         <div className="lp-contact-inner">
-          <div className="lp-contact-big">
+          <div className="lp-contact-big" data-reveal="lines">
             <a href="tel:+393927603015">+39 39276 03015</a>
             <a href="mailto:mansis86@ymail.com">mansis86@ymail.com</a>
           </div>
-          <div className="lp-contact-row">
+          <div className="lp-contact-row" data-reveal="up" data-delay="0.2">
             <div className="lp-contact-links">
               {links.map((l) => (
                 <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
