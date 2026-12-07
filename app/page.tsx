@@ -7,7 +7,9 @@ const INSTAGRAM = "https://www.instagram.com/tarasitaraa_/"
 
 // Where each image sits inside its masked frame, in Figma pixels relative to the frame
 // (work frame 775 × 1122, play cards 644 × 825.5). `rot` = the layer is turned 90° in Figma.
-type Shot = { src?: string; x: number; y: number; w: number; h: number; r?: number; rot?: boolean }
+// `anchor` (work images only): when a screen is too short for the whole frame, which part stays
+// in view — 0 keeps the top (crops the bottom), 0.5 the middle (default), 1 the bottom.
+type Shot = { src?: string; x: number; y: number; w: number; h: number; r?: number; rot?: boolean; anchor?: number }
 
 const projects: { title: string; tags: string; href: string; shot: Shot }[] = [
   { title: "NeoSOFT Technologies", tags: "identity/ rebrand/ interface",
@@ -24,7 +26,7 @@ const projects: { title: string; tags: string; href: string; shot: Shot }[] = [
     shot: { src: "/landing/work/source-bound.webp", x: 16, y: -260, w: 759, h: 1442, r: 22, rot: true } },
   { title: "Production Design Journal", tags: "art direction/ film production design",
     href: "https://www.behance.net/gallery/250085367/Art-Direction-Films?platform=direct",
-    shot: { src: "/landing/work/production-design.webp", x: -923, y: 0, w: 1899.27, h: 1189.83 } },
+    shot: { src: "/landing/work/production-design.webp", x: -923, y: 0, w: 1899.27, h: 1189.83, anchor: 0 } },
   { title: "IKEA Graphic Communication", tags: "graphic/ editorial",
     href: "https://www.behance.net/gallery/250085833/IKEA",
     shot: { src: "/landing/work/ikea.webp", x: -178, y: 44, w: 1525, h: 1091 } },
@@ -172,7 +174,8 @@ function Layer({ shot, on, children }: { shot: Shot; on: boolean; children?: Rea
     "--x": shot.x, "--y": shot.y, "--w": shot.w, "--h": shot.h, "--r": shot.r ?? 0,
   } as CSSProperties
   return (
-    <div className={`lp-layer${on ? " on" : ""}`} aria-hidden={!on}>
+    <div className={`lp-layer${on ? " on" : ""}`} aria-hidden={!on}
+      style={shot.anchor !== undefined ? ({ "--ay": shot.anchor } as CSSProperties) : undefined}>
       {shot.src ? (
         <div className={`lp-layer-box${shot.rot ? " rot" : ""}`} style={box}>
           <img src={shot.src} alt="" />

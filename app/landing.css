@@ -165,7 +165,7 @@
 .lp-stage .lp-layer {
   --u: max(100cqw / var(--fw), 100cqh / var(--fh));
   --cx: calc((100cqw - var(--fw) * var(--u)) / 2);
-  --cy: calc((100cqh - var(--fh) * var(--u)) / 2);
+  --cy: calc((100cqh - var(--fh) * var(--u)) * var(--ay, 0.5));
   animation: lp-stage-in 1.8s var(--expo) 0.35s backwards;
 }
 /* on load the blue box fills the screen, then pulls back to the left */
