@@ -198,16 +198,16 @@
   display: block;
 }
 .lp-pdf-press, .lp-pdf img { display: block; width: 100%; height: auto; }
-/* 1. pop: springs up from nothing with a little twist, after the blue wipe */
-.lp-pdf[data-reveal="pop"] {
-  transform: scale(0.2) rotate(-28deg);
-  opacity: 0;
+/* 1. pop: springs up from nothing with a little twist as the page loads, right after the blue wipe */
+.lp-pdf {
   transform-origin: 40% 60%;
-  transition:
-    transform 1s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-d, 1.5s),
-    opacity 0.25s ease var(--pop-d, 1.5s);
+  animation: lp-pop 1s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-d, 1.5s) both;
 }
-.lp-pdf[data-reveal="pop"].rv-in { transform: none; opacity: 1; }
+@keyframes lp-pop {
+  from { transform: scale(0.2) rotate(-28deg); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
 /* 2. float: a slow bob and sway once it has landed */
 .lp-pdf img { animation: lp-float 5s ease-in-out calc(var(--pop-d, 1.5s) + 1s) infinite; }
 @keyframes lp-float {
@@ -221,7 +221,7 @@
 }
 .lp-pdf:active .lp-pdf-press { transform: translateX(calc(-60 * var(--s))) rotate(-6deg) scale(0.96); transition-duration: 0.15s; }
 @media (prefers-reduced-motion: reduce) {
-  .lp-pdf img { animation: none; }
+  .lp-pdf, .lp-pdf img { animation: none; }
   .lp-pdf-press { transition: none; }
 }
 
@@ -493,8 +493,8 @@ html:has(.lp-contact) { background: #141313; }
   /* work: blue list, then a landscape photo card that steps through the projects */
   .lp-work { --v: 1px; display: flex; flex-direction: column; height: auto; overflow: visible; background: var(--blue); padding-bottom: 46px; }
   .lp-work::after { display: none; }
-  /* sticker sits inside the photo card's bottom right corner; pops when scrolled to */
-  .lp-pdf { --pop-d: 0.3s; right: 20px; bottom: 54px; width: clamp(150px, 32vw, 230px); }
+  /* sticker sits inside the photo card's bottom right corner */
+  .lp-pdf { right: 20px; bottom: 54px; width: clamp(150px, 32vw, 230px); }
   .lp-work-panel { position: relative; left: 0; width: 100%; height: auto; padding: 84px 25px 28px; box-sizing: border-box; }
   .lp-work-h { position: static; font-size: 54px; line-height: 1; letter-spacing: -2px; text-align: right; margin-bottom: 22px; }
   .lp-list { position: static; width: 100%; }

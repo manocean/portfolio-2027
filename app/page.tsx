@@ -276,7 +276,7 @@ export default function Home() {
           </div>
           {/* sticker: pops in once the blue panel has pulled back, then floats */}
           <a href={PORTFOLIO_PDF} target="_blank" rel="noopener noreferrer" className="lp-pdf"
-            data-reveal="pop" aria-label="find case studies &amp; more work at portfolio.pdf">
+            aria-label="find case studies &amp; more work at portfolio.pdf">
             <span className="lp-pdf-press">
               <img src="/landing/portfolio-sticker.svg" alt="" />
             </span>
