@@ -429,20 +429,21 @@ html:has(.lp-contact) { background: #141313; }
 .lp-contact-row {
   display: flex; justify-content: space-between; align-items: flex-start;
   margin-top: calc(130 * var(--s));
-  font-size: max(11px, calc(16 * var(--s)));
-  letter-spacing: calc(-0.16 * var(--s));
+  font-size: max(12px, calc(16 * var(--s)));
+  letter-spacing: -0.01em;
 }
 .lp-contact-links { display: flex; }
 .lp-contact-links a {
-  display: inline-flex; align-items: flex-start; gap: calc(6 * var(--s));
-  line-height: calc(19 * var(--s));
+  /* icon and spacing follow the text size, so they stay in proportion at any width */
+  display: inline-flex; align-items: center; gap: 0.4em;
+  line-height: 1.2;
   transition: opacity 0.2s ease;
 }
 .lp-contact-links a:nth-child(1) { width: calc(348.23 * var(--s)); }
 .lp-contact-links a:nth-child(2) { width: calc(341.42 * var(--s)); }
 .lp-contact-links a:hover { opacity: 0.6; }
-.lp-contact-links img { width: calc(7.36 * var(--s)); height: calc(7.36 * var(--s)); margin-top: calc(7 * var(--s)); }
-.lp-contact-place { line-height: calc(18 * var(--s)); }
+.lp-contact-links img { width: 0.6em; height: 0.6em; margin-top: 0.1em; }
+.lp-contact-place { line-height: 1.2; }
 
 /* ─── MOBILE ─── */
 /* stacked layout: phones, and upright tablets / tall narrow windows (keep in step with STACKED in page.tsx) */
@@ -518,7 +519,5 @@ html:has(.lp-contact) { background: #141313; }
   .lp-contact-big { font-size: 31px; line-height: 1.05; letter-spacing: -1px; }
   .lp-contact-row { flex-direction: row; justify-content: space-between; align-items: flex-end; margin-top: 110px; font-size: 11px; }
   .lp-contact-links { gap: 20px; }
-  .lp-contact-links a, .lp-contact-links a:nth-child(1), .lp-contact-links a:nth-child(2) { width: auto; line-height: 14px; }
-  .lp-contact-links img { width: 7px; height: 7px; margin-top: 4px; }
-  .lp-contact-place { line-height: 14px; }
+  .lp-contact-links a, .lp-contact-links a:nth-child(1), .lp-contact-links a:nth-child(2) { width: auto; }
 }
