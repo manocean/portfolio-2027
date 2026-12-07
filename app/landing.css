@@ -119,8 +119,8 @@
 }
 .lp-layer-box {
   position: absolute;
-  left: calc((var(--x) - var(--ox, 0)) * var(--u));
-  top: calc(var(--y) * var(--u));
+  left: calc((var(--x) - var(--ox, 0)) * var(--u) + var(--cx, 0px));
+  top: calc(var(--y) * var(--u) + var(--cy, 0px));
   width: calc(var(--w) * var(--u));
   height: calc(var(--h) * var(--u));
 }
@@ -141,16 +141,46 @@
   .lp-layer, .lp-layer.on { transform: none; transition: none; }
 }
 
-/* ─── WORK (0 – 1122) ─── */
-.lp-work { position: relative; height: calc(1122 * var(--s)); z-index: 1; }
+/* ─── WORK: exactly one screen tall ───
+   --v shrinks the list on short screens so all six projects fit. */
+.lp-work {
+  --v: min(var(--s), calc(100svh / 1060));
+  position: relative; z-index: 2;
+  height: 100svh;
+  overflow: hidden;
+}
 .lp-stage {
-  --frame: 774.97;
+  --fw: 774.97;
+  --fh: 1121.98;
   position: absolute;
   left: calc(1163 * var(--s)); top: 0;
-  width: calc(774.97 * var(--s)); height: calc(1121.98 * var(--s));
+  width: calc(774.97 * var(--s)); height: 100%;
   overflow: hidden;
-  container-type: inline-size;
+  container-type: size;
   z-index: 0; /* keeps the images under the blue panel */
+  animation: lp-stage-in 1.8s var(--expo) 0.35s both;
+}
+/* the frame is filled like a cover image, whatever the screen's shape */
+.lp-stage .lp-layer {
+  --u: max(100cqw / var(--fw), 100cqh / var(--fh));
+  --cx: calc((100cqw - var(--fw) * var(--u)) / 2);
+  --cy: calc((100cqh - var(--fh) * var(--u)) / 2);
+}
+/* on load the blue box fills the screen, then pulls back to the left */
+.lp-work::after {
+  content: ""; position: absolute; top: 0; bottom: 0; z-index: 1;
+  left: calc(1335 * var(--s));
+  right: calc(-1 * max(0px, (100vw - 1920px) / 2));
+  background: var(--blue);
+  transform-origin: 0 50%;
+  animation: lp-wipe 1.3s cubic-bezier(0.77, 0, 0.175, 1) 0.35s both;
+  pointer-events: none;
+}
+@keyframes lp-wipe { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes lp-stage-in { from { transform: scale(1.15); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .lp-work::after { display: none; }
+  .lp-stage { animation: none; }
 }
 .lp-work-panel {
   position: absolute; top: 0; height: 100%; z-index: 1;
@@ -167,14 +197,14 @@
 .lp-list {
   position: absolute;
   right: calc(86 * var(--s));
-  top: calc(209.84 * var(--s));
+  top: calc(209.84 * var(--v));
   width: calc(1163 * var(--s));
   margin: 0; padding: 0; list-style: none;
 }
 .lp-row {
   display: block;
-  height: calc(128.2 * var(--s));
-  padding-top: calc(39.76 * var(--s));
+  height: calc(128.2 * var(--v));
+  padding-top: calc(39.76 * var(--v));
   border-bottom: calc(1.13 * var(--s)) solid #ffffff;
   box-sizing: border-box;
   transition: opacity 0.4s ease;
@@ -182,27 +212,27 @@
 .lp-list:hover .lp-row:not(:hover) { opacity: 0.45; }
 .lp-row-title {
   display: block;
-  font-size: calc(46 * var(--s));
-  line-height: calc(45.172 * var(--s));
-  letter-spacing: calc(-1.84 * var(--s));
+  font-size: calc(46 * var(--v));
+  line-height: calc(45.172 * var(--v));
+  letter-spacing: calc(-1.84 * var(--v));
   white-space: nowrap;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lp-row:hover .lp-row-title, .lp-row:focus-visible .lp-row-title { transform: translateX(calc(14 * var(--s))); }
-.lp-row-num { display: inline-block; width: calc(69 * var(--s)); letter-spacing: 0; }
+.lp-row-num { display: inline-block; width: calc(69 * var(--v)); letter-spacing: 0; }
 .lp-row-tags {
   display: block;
-  margin-top: calc(5.53 * var(--s));
-  padding-left: calc(72.8 * var(--s));
+  margin-top: calc(5.53 * var(--v));
+  padding-left: calc(72.8 * var(--v));
   font-size: max(11px, calc(16 * var(--s)));
   letter-spacing: calc(-0.16 * var(--s));
   text-transform: lowercase;
 }
 
-/* ─── PAINT BACKGROUND (starts at 879, behind work) ─── */
+/* ─── PAINT BACKGROUND (starts 243px above the about section, behind work) ─── */
 .lp-paint {
   position: absolute; z-index: 0; pointer-events: none;
-  left: calc(-51 * var(--s)); top: calc(879 * var(--s));
+  left: calc(-51 * var(--s)); top: calc(-243 * var(--s));
   width: calc(1989 * var(--s)); height: calc(1989 * var(--s));
 }
 .lp-paint img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -322,7 +352,7 @@
 .lp-banner-item {
   display: flex; align-items: flex-start;
   width: calc(254.64 * var(--s));
-  font-weight: 510;
+  font-weight: 400;
   font-size: calc(35.399 * var(--s));
   line-height: calc(29.933 * var(--s));
   letter-spacing: calc(-0.354 * var(--s));
@@ -332,7 +362,6 @@
   width: calc(25.81 * var(--s)); height: calc(25.81 * var(--s));
   margin: calc(2.44 * var(--s)) calc(14.05 * var(--s)) 0 calc(40.93 * var(--s));
 }
-.lp-banner:hover .lp-banner-track { animation-play-state: paused; }
 @keyframes lp-marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .lp-banner-track { animation: none; }
@@ -380,7 +409,7 @@
   .lp-nav-links { gap: 16px; }
 
   /* work: blue list first, then the image frame */
-  .lp-work { height: auto; display: flex; flex-direction: column; }
+  .lp-work { display: flex; flex-direction: column; }
   .lp-work-panel { position: relative; left: 0; width: 100%; height: auto; padding: 84px 20px 32px; box-sizing: border-box; }
   .lp-work-h { position: static; font-size: 64px; line-height: 1; letter-spacing: -2.5px; text-align: right; margin-bottom: 20px; }
   .lp-list { position: static; width: 100%; }
@@ -389,7 +418,9 @@
   .lp-row-num { width: 36px; }
   .lp-row-tags { padding-left: 37px; font-size: 13px; margin-top: 4px; }
   /* only the strip the blue panel leaves uncovered on desktop (x 172 – 760 of the frame) */
-  .lp-stage { --frame: 588; --ox: 172; position: relative; order: 2; left: 0; width: 100%; height: auto; aspect-ratio: 588 / 1121.98; }
+  .lp-work { --v: 1px; height: auto; overflow: visible; }
+  .lp-work::after { display: none; }
+  .lp-stage { --fw: 588; --ox: 172; position: relative; order: 2; left: 0; width: 100%; height: auto; aspect-ratio: 588 / 1121.98; animation: none; }
 
   /* about: the paint sits behind this section on its own */
   .lp-paint { display: none; }

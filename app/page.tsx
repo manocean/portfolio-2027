@@ -225,20 +225,15 @@ export default function Home() {
       </nav>
 
       <div className="lp-inner">
-        <div className="lp-paint" aria-hidden="true">
-          <img src="/landing/paint.webp" alt="" />
-          <div className="lp-shade" />
-        </div>
-
         <section id="work" className="lp-work">
-          <div className="lp-stage" aria-hidden="true" data-reveal="media" data-delay="0.15">
+          <div className="lp-stage" aria-hidden="true">
             {projects.map((p, n) => <Layer key={p.title} shot={p.shot} on={n === active} />)}
           </div>
           <div className="lp-work-panel" data-light>
-            <h2 className="lp-h lp-work-h" data-reveal="lines">work</h2>
+            <h2 className="lp-h lp-work-h" data-reveal="lines" data-delay="0.75">work</h2>
             <ol className="lp-list">
               {projects.map((p, n) => (
-                <li key={p.title} data-reveal="up" data-delay={String(0.1 + n * 0.07)}>
+                <li key={p.title} data-reveal="up" data-delay={String(0.8 + n * 0.07)}>
                   <a href={p.href} target="_blank" rel="noopener noreferrer"
                     className={`lp-row${n === active ? " on" : ""}`}
                     onMouseEnter={() => setActive(n)} onFocus={() => setActive(n)}>
@@ -254,6 +249,10 @@ export default function Home() {
         </section>
 
         <section id="about" className="lp-about" data-light>
+          <div className="lp-paint" aria-hidden="true">
+            <img src="/landing/paint.webp" alt="" />
+            <div className="lp-shade" />
+          </div>
           <h1 className="lp-h lp-about-title" data-reveal="lines">designed<br />to tell a story</h1>
           <div className="lp-about-main" data-reveal="lines" data-delay="0.15">
             <p>i&rsquo;m a visual designer with expertise in brand identity, visual communication and storytelling. four plus years of professional experience spanning from Art Direction for productions on platforms like Amazon Prime, Netflix, Zee Studios to Branding, Packaging and Communications across corporate environments, global brands like IKEA and Maersk, and emerging businesses.</p>
@@ -266,7 +265,7 @@ export default function Home() {
           <h2 className="lp-h lp-play-h" data-reveal="lines">play</h2>
           <div className="lp-cards">
             <div className="lp-slot-a" data-reveal="media"><PlayCard shots={playA} label="tarasitaraa_ on instagram" /></div>
-            <div className="lp-slot-b" data-reveal="media" data-delay="0.1">
+            <div className="lp-slot-b" data-reveal="media">
               <div className="lp-card lp-card-blue" data-light>
                 <p className="lp-card-kicker" data-reveal="lines" data-delay="0.4">Art Directory</p>
                 <p className="lp-card-big" data-reveal="lines" data-delay="0.45">here&rsquo;s my digital footprint where my storytelling and conceptual side comes through more freely</p>
@@ -281,7 +280,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="lp-slot-d" data-reveal="media" data-delay="0.1"><PlayCard shots={playB} label="more from tarasitaraa_ on instagram" /></div>
+            <div className="lp-slot-d" data-reveal="media"><PlayCard shots={playB} label="more from tarasitaraa_ on instagram" /></div>
           </div>
         </section>
       </div>
