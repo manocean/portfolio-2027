@@ -6,7 +6,7 @@ import "./landing.css"
 // phones, and upright tablets / narrow tall windows, get the stacked layout (keep in step with landing.css)
 const STACKED = "(max-width: 768px), (max-aspect-ratio: 1/1) and (max-width: 1100px)"
 
-const PORTFOLIO_PDF = "https://drive.google.com/drive/folders/1elGh36l2aMIgY1SSwRspNXdDmU6XDpPt"
+const PORTFOLIO_PDF = "https://drive.google.com/file/d/1SJo8BOkUSId694QYLyvnFvyIbj2CRzFx/view?usp=sharing"
 const INSTAGRAM = "https://www.instagram.com/tarasitaraa_/"
 
 // Where each image sits inside its masked frame, in Figma pixels relative to the frame
