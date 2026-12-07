@@ -145,7 +145,12 @@
 /* ─── WORK: exactly one screen tall ───
    --v shrinks the list on short screens so all six projects fit. */
 .lp-work {
-  --v: min(var(--s), calc(100svh / 1060));
+  /* --iw: width of the photo strip. 585 design px at full size; on tall or narrow windows it widens
+     (up to 45% of the width) so the photo doesn't shrink to a sliver.
+     --pr: where the blue panel ends. --v: list size, as big as both the height and the panel allow. */
+  --iw: min(calc(864 * var(--s)), max(calc(585 * var(--s)), 48svh));
+  --pr: calc(1920 * var(--s) - var(--iw));
+  --v: min(1px, calc(100svh / 1060), calc((var(--pr) - 172 * var(--s)) / 640));
   position: relative; z-index: 2;
   /* at least one screen; and always ~155px of blue under the last project, pushing the about section down */
   height: max(100svh, calc((978.84 + 155) * var(--v)));
@@ -155,8 +160,8 @@
   --fw: 774.97;
   --fh: 1121.98;
   position: absolute;
-  left: calc(1163 * var(--s)); top: 0;
-  width: calc(774.97 * var(--s)); height: 100%;
+  left: calc(var(--pr) - 172 * var(--s)); top: 0;
+  width: calc(1938 * var(--s) - var(--pr) + 172 * var(--s)); height: 100%;
   overflow: hidden;
   container-type: size;
   z-index: 0; /* keeps the images under the blue panel */
@@ -171,7 +176,7 @@
 /* on load the blue box fills the screen, then pulls back to the left */
 .lp-work::after {
   content: ""; position: absolute; top: 0; bottom: 0; z-index: 1;
-  left: calc(1335 * var(--s));
+  left: var(--pr);
   right: calc(-1 * max(0px, (100vw - 1920px) / 2));
   background: var(--blue);
   transform-origin: 0 50%;
@@ -190,7 +195,7 @@
   position: absolute; top: 0; height: 100%; z-index: 1;
   /* reaches the left edge of the window on screens wider than 1920 */
   left: calc(-41 * var(--s) - max(0px, (100vw - 1920px) / 2));
-  width: calc(1376 * var(--s) + max(0px, (100vw - 1920px) / 2));
+  width: calc(var(--pr) + 41 * var(--s) + max(0px, (100vw - 1920px) / 2));
   background: var(--blue);
 }
 .lp-work-h {
@@ -202,7 +207,7 @@
   position: absolute;
   right: calc(86 * var(--s));
   top: calc(209.84 * var(--v));
-  width: calc(1163 * var(--s));
+  width: calc(var(--pr) - 172 * var(--s));
   margin: 0; padding: 0; list-style: none;
 }
 .lp-row {
@@ -440,7 +445,8 @@ html:has(.lp-contact) { background: #141313; }
 .lp-contact-place { line-height: calc(18 * var(--s)); }
 
 /* ─── MOBILE ─── */
-@media (max-width: 768px) {
+/* stacked layout: phones, and upright tablets / tall narrow windows (keep in step with STACKED in page.tsx) */
+@media (max-width: 768px), (max-aspect-ratio: 1/1) and (max-width: 1100px) {
   .lp { --s: 1px; }
 
   .lp-nav { height: 52px; }

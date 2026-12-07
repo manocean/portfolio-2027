@@ -3,6 +3,9 @@ import { useEffect, useState } from "react"
 import type { CSSProperties } from "react"
 import "./landing.css"
 
+// phones, and upright tablets / narrow tall windows, get the stacked layout (keep in step with landing.css)
+const STACKED = "(max-width: 768px), (max-aspect-ratio: 1/1) and (max-width: 1100px)"
+
 const INSTAGRAM = "https://www.instagram.com/tarasitaraa_/"
 
 // Where each image sits inside its masked frame, in Figma pixels relative to the frame
@@ -216,7 +219,7 @@ export default function Home() {
 
   // phones have no hover: the work photo steps through the projects on its own
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 768px)")
+    const mq = window.matchMedia(STACKED)
     let id: ReturnType<typeof setInterval> | undefined
     const sync = () => {
       clearInterval(id)
