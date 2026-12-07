@@ -193,8 +193,8 @@
 /* "find more work at portfolio.pdf" sticker: peeks in at the bottom right, over the section edge */
 .lp-pdf {
   position: absolute; z-index: 3;
-  right: calc(-160 * var(--s)); bottom: calc(-99 * var(--s));
-  width: calc(450 * var(--s));
+  right: calc(-110 * var(--s)); bottom: calc(-70 * var(--s));
+  width: calc(330 * var(--s));
   display: block;
 }
 .lp-pdf-press, .lp-pdf img { display: block; width: 100%; height: auto; }
