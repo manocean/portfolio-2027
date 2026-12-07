@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import type { CSSProperties } from "react"
 import "./landing.css"
 
@@ -93,15 +93,6 @@ function RevealOnScroll() {
   return null
 }
 
-function useScrolled(ref: React.RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const onScroll = () => ref.current?.classList.toggle("scrolled", window.scrollY > 10)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [ref])
-}
-
 function useCycle(length: number, ms: number) {
   const [i, setI] = useState(0)
   useEffect(() => {
@@ -155,8 +146,6 @@ function PlayCard({ shots, label }: { shots: (Shot & { sticker?: boolean })[]; l
 }
 
 export default function Home() {
-  const navRef = useRef<HTMLElement>(null)
-  useScrolled(navRef)
   const [active, setActive] = useState(1) // Ella Stein is on top in the design
 
   return (
@@ -165,7 +154,7 @@ export default function Home() {
       <CustomCursor />
       <RevealOnScroll />
 
-      <nav ref={navRef} className="lp-nav">
+      <nav className="lp-nav">
         <div className="lp-nav-inner">
           <button type="button" onClick={() => scrollToSection("top")}>
             <span className="lp-nav-name">mansi shinde</span> | portfolio
