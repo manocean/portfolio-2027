@@ -204,6 +204,9 @@ function PlayCard({ shots, label }: { shots: Shot[]; label: string }) {
 export default function Home() {
   const [active, setActive] = useState(1) // Ella Stein is on top in the design
 
+  // only a real pointer swaps the photo: on phones a tap that changed it would need a second tap to open the link
+  const pick = (n: number) => { if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setActive(n) }
+
   // phones have no hover: the work photo steps through the projects on its own
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)")
@@ -250,7 +253,7 @@ export default function Home() {
                 <li key={p.title} data-reveal="up" data-delay={String(0.8 + n * 0.07)}>
                   <a href={p.href} target="_blank" rel="noopener noreferrer"
                     className={`lp-row${n === active ? " on" : ""}`}
-                    onMouseEnter={() => setActive(n)} onFocus={() => setActive(n)}>
+                    onMouseEnter={() => pick(n)} onFocus={() => pick(n)}>
                     <span className="lp-row-title">
                       <span className="lp-row-num">{n + 1}.</span>{p.title}
                     </span>

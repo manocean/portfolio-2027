@@ -213,7 +213,7 @@
   box-sizing: border-box;
   transition: opacity 0.4s ease;
 }
-.lp-list:hover .lp-row:not(:hover) { opacity: 0.45; }
+@media (hover: hover) { .lp-list:hover .lp-row:not(:hover) { opacity: 0.45; } }
 .lp-row-title {
   display: block;
   font-size: calc(46 * var(--v));
@@ -222,7 +222,10 @@
   white-space: nowrap;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.lp-row:hover .lp-row-title, .lp-row:focus-visible .lp-row-title { transform: translateX(calc(14 * var(--s))); }
+.lp-row:focus-visible .lp-row-title {
+  transform: translateX(calc(14 * var(--s)));
+}
+@media (hover: hover) { .lp-row:hover .lp-row-title { transform: translateX(calc(14 * var(--s))); } }
 .lp-row-num { display: inline-block; width: calc(69 * var(--v)); letter-spacing: 0; }
 .lp-row-tags {
   display: block;
@@ -398,6 +401,8 @@
 
 /* ─── CONTACT / FOOTER (4151 – 4746) ─── */
 .lp-contact { position: relative; z-index: 1; background: var(--dark); }
+/* past the end of the page (iPhone overscroll, under the toolbar) it stays footer-dark */
+html:has(.lp-contact) { background: #141313; }
 .lp-contact-inner {
   max-width: 1920px; margin: 0 auto;
   padding: calc(168 * var(--s)) calc(82 * var(--s)) calc(32 * var(--s)) calc(86 * var(--s));
@@ -474,7 +479,8 @@
   .lp-paint { left: 50%; top: auto; bottom: -150px; width: 1150px; height: 1150px; transform: translateX(-50%); }
   .lp-shade { display: none; }
   .lp-about-title, .lp-about-main, .lp-about-side { position: relative; z-index: 1; left: auto; top: auto; width: auto; }
-  .lp-about-title { font-size: 48px; line-height: 0.97; letter-spacing: -1.9px; white-space: normal; margin-bottom: 24px; }
+  /* "to tell a story" always on one line, sized to the screen */
+  .lp-about-title { font-size: min(52px, calc((100vw - 50px) / 7.4)); line-height: 0.97; letter-spacing: -0.04em; white-space: nowrap; margin-bottom: 24px; }
   .lp-about-main { font-size: 15.5px; line-height: 1.12; letter-spacing: -0.15px; }
   .lp-about-main p + p { margin-top: 16px; }
   .lp .lp-about-side { margin-top: 56px; max-width: 280px; font-size: 13px; line-height: 1.15; }
