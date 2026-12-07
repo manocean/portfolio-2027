@@ -32,21 +32,11 @@ const projects: { title: string; tags: string; href: string; shot: Shot }[] = [
     shot: { src: "/landing/work/ikea.webp", x: -178, y: 44, w: 1525, h: 1091 } },
 ]
 
-// Play cards: images without a `src` are still to come and show as blank panels.
-const playA: (Shot & { sticker?: boolean })[] = [
-  { src: "/landing/play/1-1.webp", x: -8, y: -172, w: 659, h: 1170, sticker: true },
-  { x: -11, y: -101, w: 666, h: 1164 },
-  { x: -4, y: -77, w: 655, h: 1161 },
-  { x: -12, y: -263, w: 669, h: 1189 },
-  { x: -7, y: -166, w: 651, h: 1157 },
-]
-const playB: Shot[] = [
-  { src: "/landing/play/2-1.webp", x: -1.77, y: -212.19, w: 646, h: 1145, r: 13.44 },
-  { x: -13.77, y: -196.19, w: 667, h: 1177 },
-  { x: -16.77, y: -144.19, w: 678, h: 1193 },
-  { src: "/landing/play/2-4.webp", x: -13.77, y: -229.19, w: 675, h: 1193 },
-  { x: -13.77, y: -252.19, w: 658, h: 1167 },
-]
+// Play cards: each image is a full-card export (1288 × 1652, twice the card size) from
+// public/landing/play, compressed to webp. To swap one, replace the webp with the same name.
+const card = (name: string): Shot => ({ src: `/landing/play/${name}.webp`, x: 0, y: 0, w: 643.8, h: 825.51 })
+const playA: Shot[] = ["1-1", "1-2", "1-3", "1-4", "1-5"].map(card)
+const playB: Shot[] = ["2-1", "2-2", "2-3", "2-4", "2-5"].map(card)
 
 const links = [
   { label: "instagram", href: INSTAGRAM },
@@ -199,19 +189,12 @@ function CardBadge() {
   )
 }
 
-function PlayCard({ shots, label }: { shots: (Shot & { sticker?: boolean })[]; label: string }) {
+function PlayCard({ shots, label }: { shots: Shot[]; label: string }) {
   const i = useCycle(shots.length, 2000)
   return (
     <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-card lp-card-img" aria-label={label}>
       {shots.map((s, n) => (
-        <Layer key={n} shot={s} on={n === i}>
-          {s.sticker && (
-            <span className="lp-sticker" aria-hidden="true">
-              <img src="/landing/play/sticker-ellipse.svg" alt="" />
-              <span>friends <small>w</small> benefits</span>
-            </span>
-          )}
-        </Layer>
+        <Layer key={n} shot={s} on={n === i} />
       ))}
       <CardBadge />
     </a>

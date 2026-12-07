@@ -349,26 +349,6 @@
 }
 .lp-card-body p + p { margin-top: calc(25.403 * var(--c)); }
 
-/* the "friends w benefits" sticker that sits on play image 1.1 */
-.lp-sticker {
-  position: absolute; z-index: 1;
-  left: calc(35 * var(--u)); top: calc(47 * var(--u));
-  width: calc(113.48 * var(--u)); height: calc(54 * var(--u));
-}
-.lp-sticker img {
-  position: absolute; left: 50%; top: 50%;
-  width: calc(111.1 * var(--u)); height: calc(24.28 * var(--u));
-  transform: translate(-50%, -50%) rotate(-16.02deg);
-}
-.lp-sticker span {
-  position: absolute; left: calc(12 * var(--u)); top: calc(4 * var(--u));
-  width: calc(89 * var(--u));
-  font-weight: 700;
-  font-size: calc(22.421 * var(--u));
-  line-height: calc(18.178 * var(--u));
-  letter-spacing: calc(-1.121 * var(--u));
-}
-.lp-sticker small { font-size: calc(14.436 * var(--u)); }
 
 /* ─── INSTAGRAM BANNER (4084 – 4151) ─── */
 .lp-banner {
