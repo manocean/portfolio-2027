@@ -148,14 +148,14 @@
   --v: min(var(--s), calc(100svh / 1060));
   position: relative; z-index: 2;
   height: 100svh;
-  --over: calc(110 * var(--s)); /* panel + photo run this far past the screen, over the about paint */
+  overflow: hidden;
 }
 .lp-stage {
   --fw: 774.97;
   --fh: 1121.98;
   position: absolute;
   left: calc(1163 * var(--s)); top: 0;
-  width: calc(774.97 * var(--s)); height: calc(100% + var(--over));
+  width: calc(774.97 * var(--s)); height: 100%;
   overflow: hidden;
   container-type: size;
   z-index: 0; /* keeps the images under the blue panel */
@@ -169,7 +169,7 @@
 }
 /* on load the blue box fills the screen, then pulls back to the left */
 .lp-work::after {
-  content: ""; position: absolute; top: 0; bottom: calc(-1 * var(--over)); z-index: 1;
+  content: ""; position: absolute; top: 0; bottom: 0; z-index: 1;
   left: calc(1335 * var(--s));
   right: calc(-1 * max(0px, (100vw - 1920px) / 2));
   background: var(--blue);
@@ -184,8 +184,7 @@
   .lp-stage .lp-layer { animation: none; }
 }
 .lp-work-panel {
-  /* runs a little past the section, over the top of the about paint, for breathing room */
-  position: absolute; top: 0; height: calc(100% + var(--over)); z-index: 1;
+  position: absolute; top: 0; height: 100%; z-index: 1;
   /* reaches the left edge of the window on screens wider than 1920 */
   left: calc(-41 * var(--s) - max(0px, (100vw - 1920px) / 2));
   width: calc(1376 * var(--s) + max(0px, (100vw - 1920px) / 2));
@@ -465,7 +464,7 @@
   .lp-row-num { width: 36px; }
   .lp-row-tags { padding-left: 37px; font-size: 13px; margin-top: 4px; }
   /* only the strip the blue panel leaves uncovered on desktop (x 172 – 760 of the frame) */
-  .lp-work { --v: 1px; --over: 0px; height: auto; }
+  .lp-work { --v: 1px; height: auto; overflow: visible; }
   .lp-work::after { display: none; }
   .lp-stage { --fw: 588; --ox: 172; position: relative; order: 2; left: 0; width: 100%; height: auto; aspect-ratio: 588 / 1121.98; }
   .lp-stage .lp-layer { animation: none; }
