@@ -160,14 +160,14 @@ function scrollToSection(id: string) {
 // One layer of a crossfading stack. Sizes are in frame pixels, turned into
 // container units by the CSS so the layer scales with its frame.
 function Layer({ shot, on, children }: { shot: Shot; on: boolean; children?: React.ReactNode }) {
-  const box = {
+  const vars = {
     "--x": shot.x, "--y": shot.y, "--w": shot.w, "--h": shot.h, "--r": shot.r ?? 0,
+    ...(shot.anchor !== undefined && { "--ay": shot.anchor }),
   } as CSSProperties
   return (
-    <div className={`lp-layer${on ? " on" : ""}`} aria-hidden={!on}
-      style={shot.anchor !== undefined ? ({ "--ay": shot.anchor } as CSSProperties) : undefined}>
+    <div className={`lp-layer${on ? " on" : ""}`} aria-hidden={!on} style={vars}>
       {shot.src ? (
-        <div className={`lp-layer-box${shot.rot ? " rot" : ""}`} style={box}>
+        <div className={`lp-layer-box${shot.rot ? " rot" : ""}`}>
           <img src={shot.src} alt="" />
         </div>
       ) : (
@@ -204,6 +204,21 @@ function PlayCard({ shots, label }: { shots: Shot[]; label: string }) {
 export default function Home() {
   const [active, setActive] = useState(1) // Ella Stein is on top in the design
 
+  // phones have no hover: the work photo steps through the projects on its own
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 768px)")
+    let id: ReturnType<typeof setInterval> | undefined
+    const sync = () => {
+      clearInterval(id)
+      if (!mq.matches) return
+      setActive(0)
+      id = setInterval(() => setActive((n) => (n + 1) % projects.length), 2500)
+    }
+    sync()
+    mq.addEventListener("change", sync)
+    return () => { clearInterval(id); mq.removeEventListener("change", sync) }
+  }, [])
+
   return (
     <main className="lp">
       <div id="custom-cursor" />
@@ -225,7 +240,7 @@ export default function Home() {
 
       <div className="lp-inner">
         <section id="work" className="lp-work">
-          <div className="lp-stage" aria-hidden="true">
+          <div className="lp-stage" aria-hidden="true" data-reveal="wipe">
             {projects.map((p, n) => <Layer key={p.title} shot={p.shot} on={n === active} />)}
           </div>
           <div className="lp-work-panel" data-light>

@@ -184,6 +184,8 @@
   .lp-work::after { display: none; }
   .lp-stage .lp-layer { animation: none; }
 }
+/* the stage is only revealed by scroll on phones (see below) */
+.lp-stage[data-reveal] { visibility: visible; }
 .lp-work-panel {
   position: absolute; top: 0; height: 100%; z-index: 1;
   /* reaches the left edge of the window on screens wider than 1920 */
@@ -435,48 +437,67 @@
   .lp-nav-inner { padding: 0 20px; font-size: 13px; }
   .lp-nav-links { gap: 16px; }
 
-  /* work: blue list first, then the image frame */
-  .lp-work { display: flex; flex-direction: column; }
-  .lp-work-panel { position: relative; left: 0; width: 100%; height: auto; padding: 84px 20px 32px; box-sizing: border-box; }
-  .lp-work-h { position: static; font-size: 64px; line-height: 1; letter-spacing: -2.5px; text-align: right; margin-bottom: 20px; }
+  /* work: blue list, then a landscape photo card that steps through the projects */
+  .lp-work { --v: 1px; display: flex; flex-direction: column; height: auto; overflow: visible; background: var(--blue); padding-bottom: 46px; }
+  .lp-work::after { display: none; }
+  .lp-work-panel { position: relative; left: 0; width: 100%; height: auto; padding: 84px 25px 28px; box-sizing: border-box; }
+  .lp-work-h { position: static; font-size: 54px; line-height: 1; letter-spacing: -2px; text-align: right; margin-bottom: 22px; }
   .lp-list { position: static; width: 100%; }
   .lp-row { height: auto; padding: 18px 0 16px; }
   .lp-row-title { font-size: 26px; line-height: 1.1; letter-spacing: -1px; white-space: normal; }
   .lp-row-num { width: 36px; }
-  .lp-row-tags { padding-left: 37px; font-size: 13px; margin-top: 4px; }
-  /* only the strip the blue panel leaves uncovered on desktop (x 172 – 760 of the frame) */
-  .lp-work { --v: 1px; height: auto; overflow: visible; }
-  .lp-work::after { display: none; }
-  .lp-stage { --fw: 588; --ox: 172; position: relative; order: 2; left: 0; width: 100%; height: auto; aspect-ratio: 588 / 1121.98; }
-  .lp-stage .lp-layer { animation: none; }
-
-  /* about: the paint sits behind this section on its own */
-  .lp-paint { display: none; }
-  .lp-about {
-    height: auto; padding: 64px 20px 56px;
-    background: url("/landing/paint.webp") center 35% / 280% auto no-repeat, var(--blue);
+  .lp-row-tags { padding-left: 37px; font-size: 12px; margin-top: 4px; }
+  .lp-stage {
+    position: relative; order: 2; left: 0;
+    width: auto; height: auto; margin: 0 12px;
+    aspect-ratio: 401 / 252;
+    border-radius: 10px; background: #fff;
   }
-  .lp-about-title, .lp-about-main, .lp-about-side { position: static; width: auto; }
-  .lp-about-title { font-size: 46px; line-height: 0.97; letter-spacing: -1.8px; white-space: normal; margin-bottom: 28px; }
-  .lp-about-main { font-size: 18px; line-height: 1.12; letter-spacing: -0.2px; }
-  .lp-about-main p + p { margin-top: 18px; }
-  .lp .lp-about-side { margin-top: 24px; font-size: 14px; }
+  /* each photo fills the card on its own, upright, instead of the desktop frame's crop */
+  .lp-stage .lp-layer { animation: none; }
+  .lp-stage .lp-layer-box { left: 0; top: 0; width: 100%; height: 100%; }
+  .lp-stage .lp-layer-box img, .lp-stage .lp-layer-box.rot img {
+    position: static; width: 100%; height: 100%; transform: none; border-radius: 0;
+  }
+  /* scrolled into view: a blue cover pulls back to the left and the photo settles, like the desktop load */
+  .lp-stage::after {
+    content: ""; position: absolute; inset: 0; z-index: 3;
+    background: var(--blue);
+    transform-origin: 0 50%;
+    transition: transform 1.3s cubic-bezier(0.77, 0, 0.175, 1) 0.3s;
+  }
+  .lp-stage.rv-in::after { transform: scaleX(0); }
+  .lp-stage:not(.rv-in) .lp-layer.on { transform: scale(1.15); }
 
-  .lp-play { height: auto; padding: 40px 20px 56px; }
-  .lp-play-h { position: static; color: var(--blue); font-size: 64px; line-height: 1; letter-spacing: -2.5px; text-align: right; margin-bottom: 20px; }
-  .lp-cards { position: static; grid-template-columns: 1fr; row-gap: 16px; }
-  .lp-slot-a, .lp-slot-b, .lp-slot-c, .lp-slot-d { grid-area: auto; }
+  /* about: the torn bottom edge of the paint ends the section */
+  .lp-about { height: auto; padding: 92px 25px 120px; }
+  .lp-paint { left: 50%; top: auto; bottom: -150px; width: 1150px; height: 1150px; transform: translateX(-50%); }
+  .lp-shade { display: none; }
+  .lp-about-title, .lp-about-main, .lp-about-side { position: relative; z-index: 1; left: auto; top: auto; width: auto; }
+  .lp-about-title { font-size: 48px; line-height: 0.97; letter-spacing: -1.9px; white-space: normal; margin-bottom: 24px; }
+  .lp-about-main { font-size: 15.5px; line-height: 1.12; letter-spacing: -0.15px; }
+  .lp-about-main p + p { margin-top: 16px; }
+  .lp .lp-about-side { margin-top: 56px; max-width: 280px; font-size: 13px; line-height: 1.15; }
 
-  .lp-banner { height: 36px; }
-  .lp-banner-track { padding-top: 9px; }
-  .lp-banner-item { width: 140px; font-size: 18px; line-height: 18px; }
+  /* play: the four cards stay in a 2 × 2 grid */
+  .lp-play { height: auto; padding: 36px 12px 40px; }
+  .lp-play-h { position: static; color: #000; font-size: 54px; line-height: 1; letter-spacing: -2px; text-align: right; margin: 0 13px 22px 0; }
+  .lp-cards { position: static; grid-template-columns: 1fr 1fr; column-gap: 8px; row-gap: 8px; }
+  .lp-card { border-radius: 6px; }
+  /* small type renders a touch wider, so give the big lines room to break as on desktop */
+  .lp-card-big { width: calc(460 * var(--c)); }
+  .lp-card-kicker { font-size: 8px; }
+
+  .lp-banner { height: 40px; }
+  .lp-banner-track { padding-top: 11px; }
+  .lp-banner-item { width: 150px; font-size: 18px; line-height: 18px; }
   .lp-banner-item img { width: 15px; height: 15px; margin: 1px 7px 0 18px; }
 
-  .lp-contact-inner { padding: 64px 20px 28px; }
-  .lp-contact-big { font-size: 30px; line-height: 1.05; letter-spacing: -1px; }
-  .lp-contact-row { flex-direction: column; gap: 24px; margin-top: 56px; font-size: 14px; }
-  .lp-contact-links { gap: 24px; flex-wrap: wrap; }
-  .lp-contact-links a, .lp-contact-links a:nth-child(1), .lp-contact-links a:nth-child(2) { width: auto; line-height: 18px; }
-  .lp-contact-links img { width: 8px; height: 8px; margin-top: 6px; }
-  .lp-contact-place { line-height: 18px; }
+  .lp-contact-inner { padding: 72px 25px 40px; }
+  .lp-contact-big { font-size: 31px; line-height: 1.05; letter-spacing: -1px; }
+  .lp-contact-row { flex-direction: row; justify-content: space-between; align-items: flex-end; margin-top: 110px; font-size: 11px; }
+  .lp-contact-links { gap: 20px; }
+  .lp-contact-links a, .lp-contact-links a:nth-child(1), .lp-contact-links a:nth-child(2) { width: auto; line-height: 14px; }
+  .lp-contact-links img { width: 7px; height: 7px; margin-top: 4px; }
+  .lp-contact-place { line-height: 14px; }
 }
