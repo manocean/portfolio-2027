@@ -1,28 +1,49 @@
 "use client"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
+import type { CSSProperties } from "react"
 import "./landing.css"
 
 const INSTAGRAM = "https://www.instagram.com/tarasitaraa_/"
 
-const projects = [
-  { title: "NeoSOFT Technologies", tags: "identity/ rebrand/ interface", img: "/landing/work/neosoft.jpg", h: 1032, href: "https://www.behance.net/gallery/250008129/NeoSOFT-Technology-Rebrand?platform=direct" },
-  { title: "Ella Stein/AI+", tags: "art direction/ packaging/ UI", img: "/landing/work/ella-stein.jpg", h: 1032, href: "https://www.behance.net/gallery/254791293/AI-Branding" },
-  { title: "Lenskart", tags: "identity/ motion graphic", img: "/landing/work/lenskart.jpg", h: 1028, href: "https://www.behance.net/gallery/250008239/Lenskart-Vincent-Chase?platform=direct" },
-  { title: "Source Bound", tags: "game design", img: "/landing/work/source-bound.jpg", h: 1028, href: "https://www.behance.net/gallery/250009095/SourceBound-Game-Design?platform=direct" },
-  { title: "Production Design Journal", tags: "art direction/ film production design", img: "/landing/work/production-design.jpg", h: 1032, href: "https://www.behance.net/gallery/250085367/Art-Direction-Films?platform=direct" },
-  { title: "IKEA Graphic Communication", tags: "graphic/ editorial", img: "/landing/work/ikea.jpg", h: 1032, href: "https://www.behance.net/gallery/250085833/IKEA" },
+// Where each image sits inside its masked frame, in Figma pixels relative to the frame
+// (work frame 775 × 1122, play cards 644 × 825.5). `rot` = the layer is turned 90° in Figma.
+type Shot = { src?: string; x: number; y: number; w: number; h: number; r?: number; rot?: boolean }
+
+const projects: { title: string; tags: string; href: string; shot: Shot }[] = [
+  { title: "NeoSOFT Technologies", tags: "identity/ rebrand/ interface",
+    href: "https://www.behance.net/gallery/250008129/NeoSOFT-Technology-Rebrand?platform=direct",
+    shot: { src: "/landing/work/neosoft.webp", x: -400, y: -141, w: 1284, h: 1287, r: 22, rot: true } },
+  { title: "Ella Stein/AI+", tags: "art direction/ packaging/ UI",
+    href: "https://www.behance.net/gallery/254791293/AI-Branding",
+    shot: { src: "/landing/work/ella-stein.webp", x: 146, y: -319.24, w: 614.58, h: 1592.02 } },
+  { title: "Lenskart", tags: "identity/ motion graphic",
+    href: "https://www.behance.net/gallery/250008239/Lenskart-Vincent-Chase?platform=direct",
+    shot: { src: "/landing/work/lenskart.webp", x: -538, y: -289, w: 2538, h: 1795, r: 22 } },
+  { title: "Source Bound", tags: "game design",
+    href: "https://www.behance.net/gallery/250009095/SourceBound-Game-Design?platform=direct",
+    shot: { src: "/landing/work/source-bound.webp", x: 16, y: -260, w: 759, h: 1442, r: 22, rot: true } },
+  { title: "Production Design Journal", tags: "art direction/ film production design",
+    href: "https://www.behance.net/gallery/250085367/Art-Direction-Films?platform=direct",
+    shot: { src: "/landing/work/production-design.webp", x: -923, y: -23.13, w: 1899.27, h: 1189.83 } },
+  { title: "IKEA Graphic Communication", tags: "graphic/ editorial",
+    href: "https://www.behance.net/gallery/250085833/IKEA",
+    shot: { src: "/landing/work/ikea.webp", x: -178, y: 44, w: 1525, h: 1091 } },
 ]
 
-// top row uses the lighter gradient, bottom row the darker one (as in the design)
-const reels = [
-  { src: "/landing/play/reel-1.jpg" },
-  { src: "/landing/play/reel-2.jpg" },
-  { src: "/landing/play/reel-3.jpg" },
-  { src: "/landing/play/reel-4.jpg", pos: "50% 34.6%" },
-  { src: "/landing/play/reel-5.jpg", dark: true },
-  { src: "/landing/play/reel-6.jpg", dark: true },
-  { src: "/landing/play/reel-7.jpg", dark: true },
-  { src: "/landing/play/reel-8.jpg", dark: true },
+// Play cards: images without a `src` are still to come and show as blank panels.
+const playA: (Shot & { sticker?: boolean })[] = [
+  { src: "/landing/play/1-1.webp", x: -8, y: -172, w: 659, h: 1170, sticker: true },
+  { x: -11, y: -101, w: 666, h: 1164 },
+  { x: -4, y: -77, w: 655, h: 1161 },
+  { x: -12, y: -263, w: 669, h: 1189 },
+  { x: -7, y: -166, w: 651, h: 1157 },
+]
+const playB: Shot[] = [
+  { src: "/landing/play/2-1.webp", x: -1.77, y: -212.19, w: 646, h: 1145, r: 13.44 },
+  { x: -13.77, y: -196.19, w: 667, h: 1177 },
+  { x: -16.77, y: -144.19, w: 678, h: 1193 },
+  { src: "/landing/play/2-4.webp", x: -13.77, y: -229.19, w: 675, h: 1193 },
+  { x: -13.77, y: -252.19, w: 658, h: 1167 },
 ]
 
 const links = [
@@ -34,15 +55,13 @@ const links = [
 function CustomCursor() {
   useEffect(() => {
     const cursor = document.getElementById("custom-cursor")
-    const play = document.getElementById("play-box")
     if (!cursor) return
     let x = -100
     let y = -100
+    // white over the blue and dark areas, blue everywhere else
     const updateColor = () => {
-      if (!play) return
-      const r = play.getBoundingClientRect()
-      const inPlay = y >= r.top && y <= r.bottom && x >= r.left && x <= r.right
-      cursor.style.background = inPlay ? "#FFFFFF" : "#034CDA"
+      const el = document.elementFromPoint(x, y)
+      cursor.style.background = el?.closest("[data-light]") ? "#FFFFFF" : "#034CDA"
     }
     const move = (e: MouseEvent) => {
       x = e.clientX
@@ -83,14 +102,62 @@ function useScrolled(ref: React.RefObject<HTMLElement | null>) {
   }, [ref])
 }
 
+function useCycle(length: number, ms: number) {
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % length), ms)
+    return () => clearInterval(id)
+  }, [length, ms])
+  return i
+}
+
 function scrollToSection(id: string) {
   if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" })
   else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
 }
 
+// One layer of a crossfading stack. Sizes are in frame pixels, turned into
+// container units by the CSS so the layer scales with its frame.
+function Layer({ shot, on, children }: { shot: Shot; on: boolean; children?: React.ReactNode }) {
+  const box = {
+    "--x": shot.x, "--y": shot.y, "--w": shot.w, "--h": shot.h, "--r": shot.r ?? 0,
+  } as CSSProperties
+  return (
+    <div className={`lp-layer${on ? " on" : ""}`} aria-hidden={!on}>
+      {shot.src ? (
+        <div className={`lp-layer-box${shot.rot ? " rot" : ""}`} style={box}>
+          <img src={shot.src} alt="" />
+        </div>
+      ) : (
+        <div className="lp-layer-blank" />
+      )}
+      {children}
+    </div>
+  )
+}
+
+function PlayCard({ shots, label }: { shots: (Shot & { sticker?: boolean })[]; label: string }) {
+  const i = useCycle(shots.length, 2000)
+  return (
+    <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-card lp-card-img" aria-label={label}>
+      {shots.map((s, n) => (
+        <Layer key={n} shot={s} on={n === i}>
+          {s.sticker && (
+            <span className="lp-sticker" aria-hidden="true">
+              <img src="/landing/play/sticker-ellipse.svg" alt="" />
+              <span>friends <small>w</small> benefits</span>
+            </span>
+          )}
+        </Layer>
+      ))}
+    </a>
+  )
+}
+
 export default function Home() {
   const navRef = useRef<HTMLElement>(null)
   useScrolled(navRef)
+  const [active, setActive] = useState(1) // Ella Stein is on top in the design
 
   return (
     <main className="lp">
@@ -104,88 +171,104 @@ export default function Home() {
             <span className="lp-nav-name">mansi shinde</span> | portfolio
           </button>
           <div className="lp-nav-links">
-            {["about", "work", "play", "contact"].map((id) => (
-              <button key={id} type="button" onClick={() => scrollToSection(id)}
-                className={id === "about" || id === "work" ? "on-dog" : undefined}>{id}</button>
+            {["work", "about", "play", "contact"].map((id) => (
+              <button key={id} type="button" onClick={() => scrollToSection(id)}>{id}</button>
             ))}
           </div>
         </div>
       </nav>
 
       <div className="lp-inner">
-        <section className="lp-hero">
-          <img src="/landing/balloon-dog.png" alt="" className="lp-hero-dog" />
-          <h1 className="lp-hero-title">designed<br />to tell a story</h1>
-          <div id="about" className="lp-about-text">
-            <p>creativity to me is vital, so is my growing fascination towards creative minds. I wish to expand my learning experiences through ways which serve art in all its forms. i&rsquo;m a visual designer with expertise in brand identity, visual communication and storytelling</p>
-            <p className="wide">four plus years of professional experience spanning from Art Direction for productions on platforms like Amazon Prime, Netflix, Zee Studios to Branding, Packaging and Communications across corporate environments, global brands like IKEA and Maersk, and emerging businesses.</p>
-            <p className="wide">with a foundation in Design from NIFT and a focus on Visual Communication Design at Politecnico di Milano.</p>
-          </div>
-        </section>
+        <div className="lp-paint" aria-hidden="true">
+          <img src="/landing/paint.webp" alt="" />
+          <div className="lp-shade" />
+        </div>
 
         <section id="work" className="lp-work">
-          <h2 className="lp-h">work</h2>
-          <div className="lp-grid">
-            {projects.map((p, i) => (
-              <a key={p.title} href={p.href} target="_blank" rel="noopener noreferrer" className="lp-card reveal">
-                <div className="lp-card-frame">
-                  <img src={p.img} alt={p.title} width={1526} height={p.h} className="lp-card-img" />
-                </div>
-                <div className="lp-card-label">
-                  <span className="lp-card-num">{i + 1}.</span>
-                  <span className="lp-card-title">{p.title}</span>
-                  <span className="lp-card-tags">{p.tags}</span>
-                </div>
-              </a>
-            ))}
+          <div className="lp-stage" aria-hidden="true">
+            {projects.map((p, n) => <Layer key={p.title} shot={p.shot} on={n === active} />)}
           </div>
-        </section>
-
-        <section id="play" className="lp-play reveal">
-          <div id="play-box" className="lp-play-box">
-            <p className="lp-play-display lp-play-top">
-              here&rsquo;s my digital footprint where my storytelling and conceptual side comes through more freely
-            </p>
-            <div className="lp-reels">
-              {reels.map((r, i) => (
-                <a key={r.src} href={INSTAGRAM} target="_blank" rel="noopener noreferrer"
-                  className={`lp-reel${r.dark ? " dark" : ""}`} aria-label={`instagram post ${i + 1}`}>
-                  <img src={r.src} alt="" style={r.pos ? { objectPosition: r.pos } : undefined} />
-                  <span className="lp-reel-views">
-                    <span className="lp-eye" aria-hidden="true">
-                      <img className="outline" src="/landing/eye-outline.svg" alt="" />
-                      <img className="pupil" src="/landing/eye-pupil.svg" alt="" />
+          <div className="lp-work-panel" data-light>
+            <h2 className="lp-h lp-work-h">work</h2>
+            <ol className="lp-list">
+              {projects.map((p, n) => (
+                <li key={p.title}>
+                  <a href={p.href} target="_blank" rel="noopener noreferrer"
+                    className={`lp-row${n === active ? " on" : ""}`}
+                    onMouseEnter={() => setActive(n)} onFocus={() => setActive(n)}>
+                    <span className="lp-row-title">
+                      <span className="lp-row-num">{n + 1}.</span>{p.title}
                     </span>
-                    views
-                  </span>
-                </a>
+                    <span className="lp-row-tags">{p.tags}</span>
+                  </a>
+                </li>
               ))}
-            </div>
-            <div className="lp-play-bottom">
-              <p className="lp-play-display">take a break,<br />check it out</p>
-              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-ig">
-                <img src="/landing/instagram.svg" alt="" />
-                <span>tarasitaraa_</span>
-              </a>
-            </div>
+            </ol>
           </div>
         </section>
 
-        <section id="contact" className="lp-contact reveal">
+        <section id="about" className="lp-about" data-light>
+          <h1 className="lp-h lp-about-title">designed<br />to tell a story</h1>
+          <div className="lp-about-main">
+            <p>i&rsquo;m a visual designer with expertise in brand identity, visual communication and storytelling. four plus years of professional experience spanning from Art Direction for productions on platforms like Amazon Prime, Netflix, Zee Studios to Branding, Packaging and Communications across corporate environments, global brands like IKEA and Maersk, and emerging businesses.</p>
+            <p>with a foundation in Design from NIFT and a focus on Visual Communication Design at Politecnico di Milano.</p>
+          </div>
+          <p className="lp-about-side">creativity to me is vital, so is my growing fascination towards creative minds. I wish to expand my learning experiences through ways which serve art in all its forms.</p>
+        </section>
+
+        <section id="play" className="lp-play">
+          <h2 className="lp-h lp-play-h">play</h2>
+          <div className="lp-cards">
+            <div className="reveal lp-slot-a"><PlayCard shots={playA} label="tarasitaraa_ on instagram" /></div>
+            <div className="reveal lp-slot-b">
+              <div className="lp-card lp-card-blue" data-light>
+                <p className="lp-card-kicker">Art Directory</p>
+                <p className="lp-card-big">here&rsquo;s my digital footprint where my storytelling and conceptual side comes through more freely</p>
+              </div>
+            </div>
+            <div className="reveal lp-slot-c">
+              <div className="lp-card lp-card-blue" data-light>
+                <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-card-big lp-card-cta">take a break,<br />check it out.</a>
+                <div className="lp-card-body">
+                  <p>blending visual storytelling, playful aesthetics, humour and introspection, tarasitara captures a colourful, candid perspective on life and individuality.</p>
+                  <p>not simply documenting life, but turning a way of seeing life into its own creative language.</p>
+                </div>
+              </div>
+            </div>
+            <div className="reveal lp-slot-d"><PlayCard shots={playB} label="more from tarasitaraa_ on instagram" /></div>
+          </div>
+        </section>
+      </div>
+
+      <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-banner" data-light aria-label="tarasitaraa_ on instagram">
+        <span className="lp-banner-track" aria-hidden="true">
+          {Array.from({ length: 24 }, (_, n) => (
+            <span key={n} className="lp-banner-item">
+              <img src="/landing/instagram-white.svg" alt="" />tarasitaraa_
+            </span>
+          ))}
+        </span>
+      </a>
+
+      <footer id="contact" className="lp-contact" data-light>
+        <div className="lp-contact-inner">
           <div className="lp-contact-big">
             <a href="tel:+393927603015">+39 39276 03015</a>
             <a href="mailto:mansis86@ymail.com">mansis86@ymail.com</a>
           </div>
-          <div className="lp-contact-links">
-            {links.map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
-                {l.label}
-                <img src="/landing/arrow.svg" alt="" />
-              </a>
-            ))}
+          <div className="lp-contact-row">
+            <div className="lp-contact-links">
+              {links.map((l) => (
+                <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label}
+                  <img src="/landing/link-arrow.svg" alt="" />
+                </a>
+              ))}
+            </div>
+            <p className="lp-contact-place">milan, italy<br />mumbai, india</p>
           </div>
-        </section>
-      </div>
+        </div>
+      </footer>
     </main>
   )
 }
