@@ -226,6 +226,11 @@
   transform: translateX(calc(14 * var(--s)));
 }
 @media (hover: hover) { .lp-row:hover .lp-row-title { transform: translateX(calc(14 * var(--s))); } }
+/* phones: the same slide and fade while a finger is on the row (the link still opens on the first tap) */
+@media (hover: none) {
+  .lp-list:has(.lp-row:active) .lp-row:not(:active) { opacity: 0.45; }
+  .lp-row:active .lp-row-title { transform: translateX(14px); }
+}
 .lp-row-num { display: inline-block; width: calc(69 * var(--v)); letter-spacing: 0; }
 .lp-row-tags {
   display: block;

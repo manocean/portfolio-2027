@@ -207,6 +207,13 @@ export default function Home() {
   // only a real pointer swaps the photo: on phones a tap that changed it would need a second tap to open the link
   const pick = (n: number) => { if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setActive(n) }
 
+  // iOS Safari only applies :active (the tap animation) when the page listens for touches
+  useEffect(() => {
+    const noop = () => {}
+    document.addEventListener("touchstart", noop, { passive: true })
+    return () => document.removeEventListener("touchstart", noop)
+  }, [])
+
   // phones have no hover: the work photo steps through the projects on its own
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)")
