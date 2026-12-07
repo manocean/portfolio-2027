@@ -6,6 +6,7 @@ import "./landing.css"
 // phones, and upright tablets / narrow tall windows, get the stacked layout (keep in step with landing.css)
 const STACKED = "(max-width: 768px), (max-aspect-ratio: 1/1) and (max-width: 1100px)"
 
+const PORTFOLIO_PDF = "https://drive.google.com/drive/folders/1elGh36l2aMIgY1SSwRspNXdDmU6XDpPt"
 const INSTAGRAM = "https://www.instagram.com/tarasitaraa_/"
 
 // Where each image sits inside its masked frame, in Figma pixels relative to the frame
@@ -273,6 +274,13 @@ export default function Home() {
               ))}
             </ol>
           </div>
+          {/* sticker: pops in once the blue panel has pulled back, then floats */}
+          <a href={PORTFOLIO_PDF} target="_blank" rel="noopener noreferrer" className="lp-pdf"
+            data-reveal="pop" aria-label="find more work at portfolio.pdf">
+            <span className="lp-pdf-press">
+              <img src="/landing/portfolio-sticker.webp" alt="" />
+            </span>
+          </a>
         </section>
 
         <section id="about" className="lp-about" data-light>
