@@ -85,6 +85,7 @@ function CustomCursor() {
 //   data-reveal="lines"  text rises half a line and fades in, line after line
 //   data-reveal="up"     the whole block does the same
 //   data-reveal="rise"   a small, slow slide up (the play cards, all together)
+//   data-reveal="strip"  the instagram strip slides in from the right, then its text fades in
 //   data-delay="0.3"     extra delay in seconds
 function wrapWords(el: HTMLElement) {
   const walk = (node: Node) => {
@@ -184,6 +185,17 @@ function Layer({ shot, on, children }: { shot: Shot; on: boolean; children?: Rea
   )
 }
 
+// round "open on instagram" badge that pops in when a play card is hovered
+function CardBadge() {
+  return (
+    <span className="lp-card-badge" aria-hidden="true">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 9L9 3M4 3h5v5" />
+      </svg>
+    </span>
+  )
+}
+
 function PlayCard({ shots, label }: { shots: (Shot & { sticker?: boolean })[]; label: string }) {
   const i = useCycle(shots.length, 2000)
   return (
@@ -198,6 +210,7 @@ function PlayCard({ shots, label }: { shots: (Shot & { sticker?: boolean })[]; l
           )}
         </Layer>
       ))}
+      <CardBadge />
     </a>
   )
 }
@@ -266,26 +279,28 @@ export default function Home() {
           <div className="lp-cards" data-reveal="rise">
             <div className="lp-slot-a"><PlayCard shots={playA} label="tarasitaraa_ on instagram" /></div>
             <div className="lp-slot-b">
-              <div className="lp-card lp-card-blue" data-light>
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-card lp-card-blue" data-light>
                 <p className="lp-card-kicker">Art Directory</p>
                 <p className="lp-card-big">here&rsquo;s my digital footprint where my storytelling and conceptual side comes through more freely</p>
-              </div>
+                <CardBadge />
+              </a>
             </div>
             <div className="lp-slot-c">
-              <div className="lp-card lp-card-blue" data-light>
-                <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-card-big lp-card-cta">take a break,<br />check it out.</a>
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-card lp-card-blue" data-light>
+                <p className="lp-card-big lp-card-cta">take a break,<br />check it out.</p>
                 <div className="lp-card-body">
                   <p>blending visual storytelling, playful aesthetics, humour and introspection, tarasitara captures a colourful, candid perspective on life and individuality.</p>
                   <p>not simply documenting life, but turning a way of seeing life into its own creative language.</p>
                 </div>
-              </div>
+                <CardBadge />
+              </a>
             </div>
             <div className="lp-slot-d"><PlayCard shots={playB} label="more from tarasitaraa_ on instagram" /></div>
           </div>
         </section>
       </div>
 
-      <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-banner" data-light aria-label="tarasitaraa_ on instagram">
+      <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-banner" data-light data-reveal="strip" aria-label="tarasitaraa_ on instagram">
         <span className="lp-banner-track" aria-hidden="true">
           {Array.from({ length: 24 }, (_, n) => (
             <span key={n} className="lp-banner-item">
