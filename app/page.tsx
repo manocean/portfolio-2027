@@ -26,7 +26,7 @@ const projects: { title: string; tags: string; href: string; shot: Shot }[] = [
     shot: { src: "/landing/work/source-bound.webp", x: 16, y: -260, w: 759, h: 1442, r: 22, rot: true } },
   { title: "Production Design Journal", tags: "art direction/ film production design",
     href: "https://www.behance.net/gallery/250085367/Art-Direction-Films?platform=direct",
-    shot: { src: "/landing/work/production-design.webp", x: -923, y: 0, w: 1899.27, h: 1189.83, anchor: 0 } },
+    shot: { src: "/landing/work/production-design.webp", x: -923, y: -1.5, w: 1899.27, h: 1189.83, anchor: 0 } },
   { title: "IKEA Graphic Communication", tags: "graphic/ editorial",
     href: "https://www.behance.net/gallery/250085833/IKEA",
     shot: { src: "/landing/work/ikea.webp", x: -178, y: 44, w: 1525, h: 1091 } },
