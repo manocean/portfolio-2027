@@ -61,7 +61,7 @@ function CustomCursor() {
     // white over the blue and dark areas, blue everywhere else
     const updateColor = () => {
       const el = document.elementFromPoint(x, y)
-      cursor.style.background = el?.closest("[data-light]") ? "#FFFFFF" : "#034CDA"
+      cursor.style.background = el?.closest("[data-light]") ? "#FFFFFF" : "#3988F2"
     }
     const move = (e: MouseEvent) => {
       x = e.clientX
