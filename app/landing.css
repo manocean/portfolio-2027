@@ -493,16 +493,8 @@ html:has(.lp-contact) { background: #141313; }
   /* work: blue list, then a landscape photo card that steps through the projects */
   .lp-work { --v: 1px; display: flex; flex-direction: column; height: auto; overflow: visible; background: var(--blue); padding-bottom: 46px; }
   .lp-work::after { display: none; }
-  /* sticker peeks in from the photo card's right edge and is cut off by the card's edges
-     (card: 12px from the right, 46px above the section bottom, 10px corners); pops when scrolled to */
-  .lp-pdf {
-    --pop-d: 0.3s;
-    --w: clamp(170px, 38vw, 260px);
-    width: var(--w);
-    right: calc(12px - 0.2 * var(--w));
-    bottom: calc(46px - 0.16 * var(--w));
-    clip-path: inset(0 calc(0.2 * var(--w)) calc(0.16 * var(--w)) 0 round 0 0 10px 0);
-  }
+  /* sticker sits inside the photo card's bottom right corner; pops when scrolled to */
+  .lp-pdf { --pop-d: 0.3s; right: 20px; bottom: 54px; width: clamp(150px, 32vw, 230px); }
   .lp-work-panel { position: relative; left: 0; width: 100%; height: auto; padding: 84px 25px 28px; box-sizing: border-box; }
   .lp-work-h { position: static; font-size: 54px; line-height: 1; letter-spacing: -2px; text-align: right; margin-bottom: 22px; }
   .lp-list { position: static; width: 100%; }
