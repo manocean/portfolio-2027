@@ -84,7 +84,7 @@ function CustomCursor() {
 // Load / scroll-in animation (after studiotyrsa.com):
 //   data-reveal="lines"  text rises half a line and fades in, line after line
 //   data-reveal="up"     the whole block does the same
-//   data-reveal="media"  image rises from below while growing to full size
+//   data-reveal="rise"   a small, slow slide up (the play cards, all together)
 //   data-delay="0.3"     extra delay in seconds
 function wrapWords(el: HTMLElement) {
   const walk = (node: Node) => {
@@ -263,24 +263,24 @@ export default function Home() {
 
         <section id="play" className="lp-play">
           <h2 className="lp-h lp-play-h" data-reveal="lines">play</h2>
-          <div className="lp-cards">
-            <div className="lp-slot-a" data-reveal="media"><PlayCard shots={playA} label="tarasitaraa_ on instagram" /></div>
-            <div className="lp-slot-b" data-reveal="media">
+          <div className="lp-cards" data-reveal="rise">
+            <div className="lp-slot-a"><PlayCard shots={playA} label="tarasitaraa_ on instagram" /></div>
+            <div className="lp-slot-b">
               <div className="lp-card lp-card-blue" data-light>
-                <p className="lp-card-kicker" data-reveal="lines" data-delay="0.4">Art Directory</p>
-                <p className="lp-card-big" data-reveal="lines" data-delay="0.45">here&rsquo;s my digital footprint where my storytelling and conceptual side comes through more freely</p>
+                <p className="lp-card-kicker">Art Directory</p>
+                <p className="lp-card-big">here&rsquo;s my digital footprint where my storytelling and conceptual side comes through more freely</p>
               </div>
             </div>
-            <div className="lp-slot-c" data-reveal="media">
+            <div className="lp-slot-c">
               <div className="lp-card lp-card-blue" data-light>
-                <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-card-big lp-card-cta" data-reveal="lines" data-delay="0.4">take a break,<br />check it out.</a>
-                <div className="lp-card-body" data-reveal="lines" data-delay="0.5">
+                <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-card-big lp-card-cta">take a break,<br />check it out.</a>
+                <div className="lp-card-body">
                   <p>blending visual storytelling, playful aesthetics, humour and introspection, tarasitara captures a colourful, candid perspective on life and individuality.</p>
                   <p>not simply documenting life, but turning a way of seeing life into its own creative language.</p>
                 </div>
               </div>
             </div>
-            <div className="lp-slot-d" data-reveal="media"><PlayCard shots={playB} label="more from tarasitaraa_ on instagram" /></div>
+            <div className="lp-slot-d"><PlayCard shots={playB} label="more from tarasitaraa_ on instagram" /></div>
           </div>
         </section>
       </div>
@@ -301,7 +301,7 @@ export default function Home() {
             <a href="tel:+393927603015">+39 39276 03015</a>
             <a href="mailto:mansis86@ymail.com">mansis86@ymail.com</a>
           </div>
-          <div className="lp-contact-row" data-reveal="up" data-delay="0.2">
+          <div className="lp-contact-row">
             <div className="lp-contact-links">
               {links.map((l) => (
                 <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">

@@ -57,15 +57,14 @@
     transform 1.4s var(--expo) calc(0.2s + var(--d, 0s)),
     opacity 0.35s var(--in) calc(0.2s + var(--d, 0s));
 }
-[data-reveal="media"] {
-  transform: translateY(18%) scale(0.7);
-  transform-origin: 50% 100%;
+[data-reveal="rise"] {
+  transform: translateY(max(16px, calc(36 * var(--s))));
   opacity: 0;
   transition:
     transform 1.6s var(--expo) calc(0.2s + var(--d, 0s)),
-    opacity 0.6s ease-out calc(0.2s + var(--d, 0s));
+    opacity 1s ease-out calc(0.2s + var(--d, 0s));
 }
-[data-reveal="up"].rv-in, [data-reveal="media"].rv-in { transform: none; opacity: 1; }
+[data-reveal="up"].rv-in, [data-reveal="rise"].rv-in { transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .rv-w, [data-reveal] { transform: none !important; opacity: 1 !important; transition: none !important; }
 }
@@ -137,6 +136,8 @@
   transform: translate(-50%, -50%) rotate(90deg);
 }
 .lp-layer-blank { position: absolute; inset: 0; background: #d9d9d9; }
+/* play cards flip straight to the next image, like a gif, instead of fading */
+.lp-card .lp-layer, .lp-card .lp-layer.on { transform: none; transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .lp-layer, .lp-layer.on { transform: none; transition: none; }
 }
@@ -247,20 +248,20 @@
 /* ─── ABOUT (1122 – 2121) ─── */
 .lp-about { position: relative; z-index: 1; height: calc(999 * var(--s)); }
 .lp-about-title {
-  position: absolute; left: calc(86 * var(--s)); top: calc(171 * var(--s));
+  position: absolute; left: calc(86 * var(--s)); top: calc(192 * var(--s));
   line-height: calc(114.351 * var(--s));
   letter-spacing: calc(-4.7185 * var(--s));
 }
 .lp-about-main {
-  position: absolute; left: calc(86 * var(--s)); top: calc(437 * var(--s));
-  width: calc(1103 * var(--s));
-  font-size: calc(32.982 * var(--s));
+  position: absolute; left: calc(86 * var(--s)); top: calc(470 * var(--s));
+  width: calc(995 * var(--s));
+  font-size: calc(31.9 * var(--s));
   line-height: calc(36.082 * var(--s));
   letter-spacing: calc(-0.3298 * var(--s));
 }
 .lp-about-main p + p { margin-top: calc(36.082 * var(--s)); }
 .lp-about-side {
-  position: absolute; left: calc(1472 * var(--s)); top: calc(437 * var(--s));
+  position: absolute; left: calc(1472 * var(--s)); top: calc(474 * var(--s));
   width: calc(366 * var(--s));
   font-size: max(11px, calc(17 * var(--s)));
   line-height: 1.12;
@@ -341,26 +342,26 @@
 .lp-banner {
   position: relative; z-index: 1;
   display: block; overflow: hidden;
-  height: calc(67 * var(--s));
+  height: calc(48 * var(--s));
   background: var(--blue);
 }
 .lp-banner-track {
   display: flex; width: max-content;
-  padding-top: calc(18.9 * var(--s));
+  padding-top: calc(13 * var(--s));
   animation: lp-marquee 40s linear infinite;
 }
 .lp-banner-item {
   display: flex; align-items: flex-start;
-  width: calc(254.64 * var(--s));
+  width: calc(190 * var(--s));
   font-weight: 400;
-  font-size: calc(35.399 * var(--s));
-  line-height: calc(29.933 * var(--s));
-  letter-spacing: calc(-0.354 * var(--s));
+  font-size: calc(26 * var(--s));
+  line-height: calc(22 * var(--s));
+  letter-spacing: calc(-0.26 * var(--s));
   white-space: nowrap;
 }
 .lp-banner-item img {
-  width: calc(25.81 * var(--s)); height: calc(25.81 * var(--s));
-  margin: calc(2.44 * var(--s)) calc(14.05 * var(--s)) 0 calc(40.93 * var(--s));
+  width: calc(19 * var(--s)); height: calc(19 * var(--s));
+  margin: calc(1.5 * var(--s)) calc(10 * var(--s)) 0 calc(30 * var(--s));
 }
 @keyframes lp-marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
@@ -439,10 +440,10 @@
   .lp-cards { position: static; grid-template-columns: 1fr; row-gap: 16px; }
   .lp-slot-a, .lp-slot-b, .lp-slot-c, .lp-slot-d { grid-area: auto; }
 
-  .lp-banner { height: 44px; }
-  .lp-banner-track { padding-top: 12px; }
-  .lp-banner-item { width: 170px; font-size: 22px; line-height: 20px; }
-  .lp-banner-item img { width: 18px; height: 18px; margin: 1px 9px 0 20px; }
+  .lp-banner { height: 36px; }
+  .lp-banner-track { padding-top: 9px; }
+  .lp-banner-item { width: 140px; font-size: 18px; line-height: 18px; }
+  .lp-banner-item img { width: 15px; height: 15px; margin: 1px 7px 0 18px; }
 
   .lp-contact-inner { padding: 64px 20px 28px; }
   .lp-contact-big { font-size: 30px; line-height: 1.05; letter-spacing: -1px; }
