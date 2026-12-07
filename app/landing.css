@@ -493,6 +493,10 @@ html:has(.lp-contact) { background: #141313; }
   /* small type renders a touch wider, so give the big lines room to break as on desktop */
   .lp-card-big { width: calc(460 * var(--c)); }
   .lp-card-kicker { font-size: 8px; }
+  /* "take a break" card: heading higher, body text larger */
+  .lp-card-cta { top: calc(142 * var(--c)); }
+  .lp-card-body { top: calc(278 * var(--c)); width: calc(480 * var(--c)); font-size: calc(33 * var(--c)); line-height: calc(36 * var(--c)); }
+  .lp-card-body p + p { margin-top: calc(36 * var(--c)); }
 
   .lp-banner { height: 40px; }
   .lp-banner-track { padding-top: 11px; }

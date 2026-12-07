@@ -293,7 +293,7 @@ export default function Home() {
               <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="lp-card lp-card-blue" data-light>
                 <p className="lp-card-big lp-card-cta">take a break,<br />check it out.</p>
                 <div className="lp-card-body">
-                  <p>blending visual storytelling, playful aesthetics, humour and introspection, tarasitara captures a colourful, candid perspective on life and individuality.</p>
+                  <p>blending visual storytelling, playfulness, personality, experiences, humour and introspection, tarasitara captures a colourful, candid perspective on life and individuality.</p>
                   <p>not simply documenting life, but turning a way of seeing life into its own creative language.</p>
                 </div>
                 <CardBadge />
